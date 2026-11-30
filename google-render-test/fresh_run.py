@@ -6,7 +6,7 @@ import sys
 if len(sys.argv) != 2 or not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", sys.argv[1]):
     raise SystemExit("Usage: python3 fresh_run.py run02")
 run = sys.argv[1]
-for name in ("index.html", "css.html", "control.html", "js-absolute.html", "css-absolute.html", "js-third-party.html", "css-third-party.html"):
+for name in ("js.html", "css.html", "control.html", "js-absolute.html", "css-absolute.html", "js-third-party.html", "css-third-party.html"):
     path = Path(__file__).resolve().parent / name
     html = path.read_text(encoding="utf-8")
     token = run + ("-third-party" if "-third-party" in name else "-absolute" if "-absolute" in name else "")

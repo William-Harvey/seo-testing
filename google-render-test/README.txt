@@ -3,7 +3,7 @@ GOOGLE RENDERING RESOURCE EXPERIMENT
 Deploy the entire folder to a public, crawlable HTTPS path. Preserve the js/ and css/ folders.
 No build step, framework, external library or database is needed.
 
-index.html   – 300 separate JS resources; each independently changes one square.
+js.html      – 300 separate JS resources; each independently changes one square.
 css.html     – 300 separate CSS resources; each independently styles one square.
 control.html – 300 green squares in static HTML, zero external resource URLs.
 js-absolute.html – 300 JS files referenced by full HTTPS URLs on www.seoresearch.uk.
@@ -43,6 +43,6 @@ TEST PROTOCOL
    live tools and production crawling/indexing separately. This kit does not prove any Google limit.
 
 LOCAL TEST
-From the folder, run `python3 -m http.server 8000` and open http://localhost:8000/.
+From the folder, run `python3 -m http.server 8000` and open http://localhost:8000/js.html.
 This local server cannot be reached by Google; use a public deployment for Google testing.
 The Python server prints requests to the terminal; production testing needs host/CDN access logs.
