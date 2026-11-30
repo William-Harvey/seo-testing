@@ -6,7 +6,9 @@ Each spec kind:count creates
   <kind>-<count>-<run>/          its own folder of square-NNN.<kind> files, used by no other page
 Pages, squares and styles copy js_complete.html / css_complete.html, so only the count differs.
 
-Beacon: after window load, and again 5 seconds later, the page requests
+fetch:N pages load N JSON files with fetch() (no <script>/<link> per square).
+
+Beacon: after window load, and again 5 seconds later (fetch pages: also when all fetches settle, and 10s after load), the page requests
   /google-render-test/beacon/<page>/<stage>/<green count>/<hex bitmap of green squares>
 The path 404s, but the request is recorded in the CDN logs, so the logs show what Google's renderer ran.
 Bit i of the bitmap (most significant first, square 1 = first bit) is 1 when square i is green.
@@ -14,7 +16,7 @@ Bit i of the bitmap (most significant first, square 1 = first bit) is 1 when squ
 import os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TEMPLATE = {"js": "js_complete.html", "css": "css_complete.html"}
+TEMPLATE = {"js": "js_complete.html", "css": "css_complete.html", "fetch": "js_complete.html"}
 SRC = {"js": os.path.join(HERE, "js", "square-001.js"), "css": os.path.join(HERE, "css", "square-001.css")}
 
 run = sys.argv[1]
@@ -24,13 +26,13 @@ specs = []
 for a in sys.argv[2:]:
     kind, n = a.split(":")
     if kind not in TEMPLATE or not (1 <= int(n) <= 999):
-        raise SystemExit(f"bad spec {a}; use js:N or css:N with N 1-999")
+        raise SystemExit(f"bad spec {a}; use js:N, css:N or fetch:N with N 1-999")
     specs.append((kind, int(n)))
 if not specs:
     raise SystemExit(__doc__)
 
 names = [f"{k}-{n:03d}-{run}" for k, n in specs]
-labels = [f"{'JavaScript' if k == 'js' else 'CSS'} {n}" for k, n in specs]
+labels = [f"{ {'js': 'JavaScript', 'css': 'CSS', 'fetch': 'fetch()'}[k] } {n}" for k, n in specs]
 
 for (kind, n), name in zip(specs, names):
     tpl = open(os.path.join(HERE, TEMPLATE[kind]), encoding="utf-8").read()
@@ -45,13 +47,34 @@ for (kind, n), name in zip(specs, names):
     if os.path.exists(folder):
         raise SystemExit(f"{name}/ already exists; use a new run label so the files are new to Google")
     os.makedirs(folder)
-    src = open(SRC[kind], encoding="utf-8").read()
+    src = open(SRC[kind], encoding="utf-8").read() if kind in SRC else None
     for i in range(1, n + 1):
-        with open(os.path.join(folder, f"square-{i:03d}.{kind}"), "w", encoding="utf-8") as f:
-            f.write(src.replace("001", f"{i:03d}"))
+        ext = "json" if kind == "fetch" else kind
+        with open(os.path.join(folder, f"square-{i:03d}.{ext}"), "w", encoding="utf-8") as f:
+            f.write(src.replace("001", f"{i:03d}") if src else '{"square": %d, "proof": "FETCH-%03d-OK"}\n' % (i, i))
 
     res_line = re.sub(r'"[^"]*square-001\.([a-z]+)[^"]*"', lambda m: f'"{name}/square-001.{m.group(1)}"', res_tpl)
     resources = "\n".join(res_line.replace("square-001", f"square-{i:03d}") for i in range(1, n + 1))
+    if kind == "fetch":
+        resources = f"""<script>
+// Test loader: requests each square's own JSON file with fetch(); a square turns green only when its own file arrives intact.
+(function () {{
+  window.__fetchDone = Promise.allSettled(Array.from({{ length: {n} }}, function (_, k) {{
+    var id = String(k + 1).padStart(3, '0');
+    return fetch('{name}/square-' + id + '.json', {{ cache: 'no-store' }}).then(function (r) {{ return r.json(); }}).then(function (d) {{
+      if (d.square !== k + 1) return;
+      var go = function () {{
+        var tile = document.getElementById('square-' + id);
+        tile.setAttribute('data-state', 'loaded');
+        tile.setAttribute('data-proof', 'FETCH-' + id + '-OK');
+        tile.setAttribute('aria-label', 'Square ' + id + ': fetch succeeded');
+        tile.querySelector('.mark').textContent = '\u2713';
+      }};
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+    }});
+  }}));
+}})();
+</script>"""
     squares = "\n".join(square_tpl.replace("001", f"{i:03d}") for i in range(1, n + 1))
 
     current = ' aria-current="page"'
@@ -62,6 +85,11 @@ for (kind, n), name in zip(specs, names):
     body = body.replace('aria-label="300 independent squares">\n', f'aria-label="{n} independent squares">\n{squares}\n')
     body = re.sub(r"Run: [A-Za-z0-9_-]+", f"Run: {name}", body)
     head = head.replace("Google rendering experiment – ", f"Google rendering experiment ({n} files) – ")
+    if kind == "fetch":
+        head = head.replace("– JavaScript</title>", "– fetch()</title>")
+        body = body.replace("<h1>JavaScript rendering experiment</h1>", "<h1>fetch() rendering experiment</h1>")
+        body = body.replace(f"<p>{n} independent JavaScript files. Each file turns only its own square green when executed.</p>",
+                            f"<p>{n} independent fetch() requests for JSON files. Each response turns only its own square green when it arrives.</p>")
 
     beacon = f"""
   function report(stage) {{
@@ -73,9 +101,11 @@ for (kind, n), name in zip(specs, names):
     var green = bits.reduce(function(a, b) {{ return a + b; }}, 0);
     try {{ fetch('/google-render-test/beacon/{name}/' + stage + '/' + green + '/' + hex + '/', {{ cache: 'no-store' }}).catch(function() {{}}); }} catch (e) {{}}
   }}
-  window.addEventListener('load', function() {{ report('load'); setTimeout(function() {{ report('late'); }}, 5000); }});
+  window.addEventListener('load', function() {{ report('load'); setTimeout(function() {{ report('late'); }}, 5000);{{extra_timers}} }});{{settled}}
 """
-    is_loaded = ("function isLoaded(tile) { return tile.dataset.state === 'loaded'; }" if kind == "js" else
+    beacon = beacon.replace("{extra_timers}", " setTimeout(function() { report('late10'); }, 10000);" if kind == "fetch" else "")
+    beacon = beacon.replace("{settled}", "\n  if (window.__fetchDone) window.__fetchDone.then(function() { measure('all fetches settled'); report('settled'); });" if kind == "fetch" else "")
+    is_loaded = ("function isLoaded(tile) { return tile.dataset.state === 'loaded'; }" if kind in ("js", "fetch") else
                  "function isLoaded(tile) { return getComputedStyle(tile).getPropertyValue('--resource-loaded').trim() === '1'; }")
     body = body.replace("  var tiles = Array.from(document.querySelectorAll('.square'));\n",
                         "  var tiles = Array.from(document.querySelectorAll('.square'));\n  " + is_loaded + "\n" + beacon, 1)
@@ -85,4 +115,4 @@ for (kind, n), name in zip(specs, names):
 
     with open(os.path.join(HERE, name + ".html"), "w", encoding="utf-8") as f:
         f.write(head + resources + "\n" + body)
-    print(f"{name}.html  {n} {kind.upper()} files in {name}/")
+    print(f"{name}.html  {n} {kind} files in {name}/")
