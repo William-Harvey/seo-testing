@@ -29,6 +29,15 @@ nav [aria-current] { color: #172333; font-weight: 700; text-decoration: none; }
 .legend { font-size: 12px; margin-top: 8px; }
 .legend span { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 3px; }
 @media(max-width: 550px) { main { padding: 8px; } .grid { grid-template-columns: repeat(15,minmax(0,1fr)); gap: 2px; } .stat { padding: 4px 6px; } .stat strong { font-size: 21px; } }
+/* site theme: page chrome only; square styles above are unchanged */
+:root { color-scheme: dark; color: #e6edf3; background: #0d1117; }
+a { color: #3fb950; }
+nav { gap: 6px; }
+nav a { padding: 3px 9px; border: 1px solid #30363d; border-radius: 99px; text-decoration: none; }
+nav [aria-current] { color: #0d1117; background: #3fb950; border-color: #3fb950; }
+.stat { background: #161b22; border-color: #30363d; }
+.stat small, #measurement, .legend { color: #8b949e; }
+#loaded { color: #3fb950; } #missing { color: #f85149; }
 </style>
 <link rel="stylesheet" href="css/square-001.css?run=initial">
 <link rel="stylesheet" href="css/square-002.css?run=initial">
