@@ -32,6 +32,7 @@
       border-radius: 0.5rem;
     }
     .button:hover, .button:focus-visible { background: #56d364; }
+    .divider { width: 100%; margin: 0.75rem 0; border: 0; border-top: 1px solid #30363d; }
   </style>
 </head>
 <body>
@@ -40,10 +41,13 @@
     <h1>Google Render Test</h1>
     <nav class="buttons">
       <a class="button" href="/google-render-test/v3/control.html">HTML control</a>
+      <hr class="divider">
       <a class="button" href="/google-render-test/v3/">JavaScript test (relative URLs)</a>
       <a class="button" href="/google-render-test/v3/css.html">CSS test (relative URLs)</a>
+      <hr class="divider">
       <a class="button" href="/google-render-test/v3/js-absolute.html">JavaScript test (absolute URLs)</a>
       <a class="button" href="/google-render-test/v3/css-absolute.html">CSS test (absolute URLs)</a>
+      <hr class="divider">
       <a class="button" href="/google-render-test/v3/js-third-party.html">JavaScript test (third-party)</a>
       <a class="button" href="/google-render-test/v3/css-third-party.html">CSS test (third-party)</a>
     </nav>
