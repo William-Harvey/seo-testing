@@ -1,0 +1,22 @@
+Search Console URL Inspection (Google index tab), https://www.seoresearch.uk/google-render-test/js-050-run03.html, read 30 Nov 2026 ~18:10 UTC
+Status: URL is on Google. Page indexing: Page is indexed.
+Discovery: Sitemaps "Temporary processing error"; Referring page: None detected.
+Crawl: Last crawl 30 Nov 2026, 16:42:33. Crawled as Googlebot smartphone. Crawl allowed: Yes. Page fetch: Successful. Indexing allowed: Yes.
+Crawled page -> More info -> Page resources: "6/52 couldn't be loaded" (52 = 50 scripts + 2 beacons).
+Indexed HTML saved as 2026-11-30T1642Z-js-050-run03-googlebot-crawled-indexed.html: data-measured-loaded="46", "Measured: window load"; red squares 9, 33, 35, 49.
+
+Which render Google kept: the CDN logs show three Googlebot renders of this crawl, each reporting via the beacon.
+  16:42:49 load 43 green (red 9, 12, 33, 35, 38, 42, 49)
+  16:42:50 load 43 green (red 9, 10, 12, 33, 35, 42, 49)
+  16:43:05 load 46 green (red 9, 33, 35, 49)  <- matches the indexed HTML exactly
+The indexed version is the third, most complete render. Its only red squares are the four files Googlebot never requested at all.
+
+Page resources list (indexed version), as shown:
+  Other error | XHR    | beacon/js-050-run03/late/46/ff7fffff5fff4/
+  Other error | XHR    | beacon/js-050-run03/load/46/ff7fffff5fff4/
+  Other error | Script | js-050-run03/square-009.js
+  Other error | Script | js-050-run03/square-033.js
+  Other error | Script | js-050-run03/square-035.js
+  Other error | Script | js-050-run03/square-049.js
+The beacon URLs Google lists (load/46 and late/46, bitmap ff7fffff5fff4) are the third render's. This confirms the indexed version is that render.
+The 4 failed scripts are the 4 that Googlebot never requested (CDN logs).

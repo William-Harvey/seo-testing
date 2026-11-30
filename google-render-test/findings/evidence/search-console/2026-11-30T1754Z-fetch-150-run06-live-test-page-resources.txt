@@ -1,0 +1,15 @@
+Search Console URL Inspection, live test, https://www.seoresearch.uk/google-render-test/fetch-150-run06.html, tested 30 Nov 2026 17:54 UTC
+"View tested page -> More info -> Page resources" (text copied from the panel)
+
+Page resources
+6/153 couldn't be loaded
+
+Other error | XHR | https://www.seoresearch.uk/google-render-test/beacon/fetch-150-run06/late/147/efffdfffffffffbffffffffffffffffffffffc/
+Other error | XHR | https://www.seoresearch.uk/google-render-test/beacon/fetch-150-run06/load/0/00000000000000000000000000000000000000/
+Other error | XHR | https://www.seoresearch.uk/google-render-test/beacon/fetch-150-run06/settled/147/efffdfffffffffbffffffffffffffffffffffc/
+Other error | XHR | https://www.seoresearch.uk/google-render-test/fetch-150-run06/square-004.json
+Other error | XHR | https://www.seoresearch.uk/google-render-test/fetch-150-run06/square-019.json
+Other error | XHR | https://www.seoresearch.uk/google-render-test/fetch-150-run06/square-058.json
+
+Rendered HTML (copied from the same panel): data-measured-loaded="147"; red squares 4, 19, 58, which match the three data files listed above.
+The three beacons answer 404 by design and are listed as "Other error".

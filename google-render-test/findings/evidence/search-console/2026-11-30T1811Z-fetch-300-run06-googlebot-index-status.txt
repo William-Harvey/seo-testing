@@ -1,0 +1,7 @@
+Search Console URL Inspection (Google index tab), https://www.seoresearch.uk/google-render-test/fetch-300-run06.html, read 30 Nov 2026 ~18:49 UTC
+Status: URL is on Google. Page indexing: Page is indexed. Discovery: Sitemaps "Temporary processing error"; Referring page: None detected.
+Crawl: Last crawl 30 Nov 2026, 18:11:09. Crawled as Googlebot smartphone. Crawl allowed: Yes. Page fetch: Successful. Indexing allowed: Yes. User-declared canonical: None.
+Crawled page -> More info -> Page resources: "77/303 couldn't be loaded" (303 = 300 fetch() data requests + 3 beacons; 77 = 74 data + 3 beacons).
+Indexed HTML saved as 2026-11-30T1811Z-fetch-300-run06-googlebot-crawled-indexed.html: data-measured-loaded="226", "Measured: all fetches settled"; 36 green above 249.
+CDN logs: Googlebot requested 241 distinct JSON files; 15 of those are red in the index; no green square was unrequested.
+The indexed render is exactly the render whose settled/late beacons (226 green) reached our server at 18:11:25-26.

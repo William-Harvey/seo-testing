@@ -1,0 +1,12 @@
+Search Console URL Inspection, live test, https://www.seoresearch.uk/google-render-test/fetch-050-run06.html, tested 30 Nov 2026 17:49 UTC
+"View tested page -> More info -> Page resources" (text copied from the panel)
+
+Page resources
+3/53 couldn't be loaded
+
+Other error | XHR | https://www.seoresearch.uk/google-render-test/beacon/fetch-050-run06/late/50/ffffffffffffc/
+Other error | XHR | https://www.seoresearch.uk/google-render-test/beacon/fetch-050-run06/load/0/0000000000000/
+Other error | XHR | https://www.seoresearch.uk/google-render-test/beacon/fetch-050-run06/settled/50/ffffffffffffc/
+
+Note: these three are our beacon calls, which the site answers with 404 by design. Search Console labels them "Other error", not a 404.
+All 50 JSON data requests loaded. 53 = 50 data requests + 3 beacons ("late10" not yet sent when the snapshot was taken).

@@ -1,0 +1,13 @@
+Search Console URL Inspection, live test, https://www.seoresearch.uk/google-render-test/fetch-300-run06.html, tested 30 Nov 2026 18:03 UTC
+"View tested page -> More info -> Page resources" (text read from the panel; the list has been summarised)
+
+Page resources
+54/303 couldn't be loaded
+Error type for every entry: "Other error" (type XHR)
+
+Failed data files (51): square-250.json to square-300.json, every one of them.
+Failed beacons (3): load (0 green), settled (249 green), late (249 green).
+
+303 = 300 fetch() data requests + 3 beacon calls (load, settled, late).
+Rendered HTML from the same panel: data-measured-loaded="249"; squares 1-249 green, 250-300 red.
+CDN logs (checked once complete, 18:04:30): both the mobile and desktop renders requested every square from 1 to 249, and none above 249.

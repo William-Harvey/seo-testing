@@ -1,0 +1,9 @@
+Search Console URL Inspection (Google index tab), https://www.seoresearch.uk/google-render-test/js-run02.html, read 30 Nov 2026 ~18:08 UTC
+Status: URL is on Google. Page indexing: Page is indexed.
+Discovery: Sitemaps "Temporary processing error"; Referring page: None detected.
+Crawl: Last crawl 30 Nov 2026, 15:57:48. Crawled as Googlebot smartphone. Crawl allowed: Yes. Page fetch: Successful. Indexing allowed: Yes.
+Indexing: User-declared canonical: None.
+Crawled page -> More info -> Page resources: "58/300 couldn't be loaded". JavaScript console messages: "Not available in indexed version".
+Indexed HTML saved as 2026-11-30T1557Z-js-run02-googlebot-crawled-indexed.html: data-measured-loaded="242", "Measured: window load".
+The 58 red squares are identical to the 58 scripts Search Console lists as "Other error" (pasted by the user earlier), and to the 57 Googlebot never requested plus square 97, which it requested last.
+The crawl time matches the CDN log (page fetched 15:57:48.351 UTC, Googlebot smartphone).

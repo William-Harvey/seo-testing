@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-measured-loaded="50"><head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Google rendering experiment (50 files) – fetch()</title>
+<link rel="icon" href="data:," />
+<style>
+:root { color-scheme: light; font: 14px/1.35 system-ui, sans-serif; color: #172333; background: #f5f7fa; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 850px; margin: 0 auto; padding: 12px; }
+h1 { font-size: clamp(19px, 4vw, 28px); line-height: 1.2; margin: 5px 0 6px; }
+p { margin: 4px 0 9px; }
+nav { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; }
+a { color: #174b80; text-underline-offset: 2px; }
+nav [aria-current] { color: #172333; font-weight: 700; text-decoration: none; }
+.summary { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; margin: 10px 0 6px; }
+.stat { background: white; border: 1px solid #d6dce4; border-radius: 5px; padding: 6px 9px; }
+.stat small { display: block; font-size: 11px; color: #4c5b6b; }
+.stat strong { display: block; font-size: 24px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+#loaded { color: #146342; } #missing { color: #9e3030; }
+#measurement { font-size: 11px; color: #4c5b6b; margin: 3px 0 7px; }
+.grid { display: grid; grid-template-columns: repeat(20,minmax(0,1fr)); gap: 3px; }
+.square { --resource-loaded: 0; --tile-bg: #a52c36; --symbol: "–"; background: var(--tile-bg); color: #fff; aspect-ratio: 1; border-radius: 3px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: clamp(8px, 1.8vw, 12px); font-variant-numeric: tabular-nums; line-height: 1.05; }
+.square[data-state="loaded"] { --resource-loaded: 1; --tile-bg: #146342; --symbol: "✓"; }
+.mark { font-size: 1em; font-weight: bold; }
+.css-test .mark::after { content: var(--symbol); }
+.legend { font-size: 12px; margin-top: 8px; }
+.legend span { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 3px; }
+@media(max-width: 550px) { main { padding: 8px; } .grid { grid-template-columns: repeat(15,minmax(0,1fr)); gap: 2px; } .stat { padding: 4px 6px; } .stat strong { font-size: 21px; } }
+/* site theme: page chrome only; square styles above are unchanged */
+:root { color-scheme: dark; color: #e6edf3; background: #0d1117; }
+a { color: #3fb950; }
+nav { gap: 6px; }
+nav a { padding: 3px 9px; border: 1px solid #30363d; border-radius: 99px; text-decoration: none; }
+nav [aria-current] { color: #0d1117; background: #3fb950; border-color: #3fb950; }
+.stat { background: #161b22; border-color: #30363d; }
+.stat small, #measurement, .legend { color: #8b949e; }
+#loaded { color: #3fb950; } #missing { color: #f85149; }
+</style>
+
+<script>
+// Test loader: requests each square's own JSON file with fetch(); a square turns green only when its own file arrives intact.
+(function () {
+  window.__fetchDone = Promise.allSettled(Array.from({ length: 50 }, function (_, k) {
+    var id = String(k + 1).padStart(3, '0');
+    return fetch('fetch-050-run06/square-' + id + '.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+      if (d.square !== k + 1) return;
+      var go = function () {
+        var tile = document.getElementById('square-' + id);
+        tile.setAttribute('data-state', 'loaded');
+        tile.setAttribute('data-proof', 'FETCH-' + id + '-OK');
+        tile.setAttribute('aria-label', 'Square ' + id + ': fetch succeeded');
+        tile.querySelector('.mark').textContent = '✓';
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+    });
+  }));
+})();
+</script>
+</head>
+<body class="js-test">
+<main>
+<nav aria-label="Experiments"><a href="fetch-050-run06.html" aria-current="page">fetch() 50</a> <a href="fetch-150-run06.html">fetch() 150</a> <a href="fetch-300-run06.html">fetch() 300</a></nav>
+<h1>fetch() rendering experiment</h1>
+<p>50 independent fetch() requests for JSON files. Each response turns only its own square green when it arrives.</p>
+<div class="summary" aria-label="Resource results">
+  <div class="stat"><small>Squares</small><strong>50</strong></div>
+  <div class="stat"><small>Green / loaded</small><strong id="loaded">50</strong></div>
+  <div class="stat"><small>Red / missing</small><strong id="missing">0</strong></div>
+</div>
+<p id="measurement">Measured: all fetches settled | Run: fetch-050-run06</p>
+<div class="grid" aria-label="50 independent squares">
+<div class="square" id="square-001" data-state="loaded" aria-label="Square 001: fetch succeeded" data-proof="FETCH-001-OK"><span>001</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-002" data-state="loaded" aria-label="Square 002: fetch succeeded" data-proof="FETCH-002-OK"><span>002</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-003" data-state="loaded" aria-label="Square 003: fetch succeeded" data-proof="FETCH-003-OK"><span>003</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-004" data-state="loaded" aria-label="Square 004: fetch succeeded" data-proof="FETCH-004-OK"><span>004</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-005" data-state="loaded" aria-label="Square 005: fetch succeeded" data-proof="FETCH-005-OK"><span>005</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-006" data-state="loaded" aria-label="Square 006: fetch succeeded" data-proof="FETCH-006-OK"><span>006</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-007" data-state="loaded" aria-label="Square 007: fetch succeeded" data-proof="FETCH-007-OK"><span>007</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-008" data-state="loaded" aria-label="Square 008: fetch succeeded" data-proof="FETCH-008-OK"><span>008</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-009" data-state="loaded" aria-label="Square 009: fetch succeeded" data-proof="FETCH-009-OK"><span>009</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-010" data-state="loaded" aria-label="Square 010: fetch succeeded" data-proof="FETCH-010-OK"><span>010</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-011" data-state="loaded" aria-label="Square 011: fetch succeeded" data-proof="FETCH-011-OK"><span>011</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-012" data-state="loaded" aria-label="Square 012: fetch succeeded" data-proof="FETCH-012-OK"><span>012</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-013" data-state="loaded" aria-label="Square 013: fetch succeeded" data-proof="FETCH-013-OK"><span>013</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-014" data-state="loaded" aria-label="Square 014: fetch succeeded" data-proof="FETCH-014-OK"><span>014</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-015" data-state="loaded" aria-label="Square 015: fetch succeeded" data-proof="FETCH-015-OK"><span>015</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-016" data-state="loaded" aria-label="Square 016: fetch succeeded" data-proof="FETCH-016-OK"><span>016</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-017" data-state="loaded" aria-label="Square 017: fetch succeeded" data-proof="FETCH-017-OK"><span>017</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-018" data-state="loaded" aria-label="Square 018: fetch succeeded" data-proof="FETCH-018-OK"><span>018</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-019" data-state="loaded" aria-label="Square 019: fetch succeeded" data-proof="FETCH-019-OK"><span>019</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-020" data-state="loaded" aria-label="Square 020: fetch succeeded" data-proof="FETCH-020-OK"><span>020</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-021" data-state="loaded" aria-label="Square 021: fetch succeeded" data-proof="FETCH-021-OK"><span>021</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-022" data-state="loaded" aria-label="Square 022: fetch succeeded" data-proof="FETCH-022-OK"><span>022</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-023" data-state="loaded" aria-label="Square 023: fetch succeeded" data-proof="FETCH-023-OK"><span>023</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-024" data-state="loaded" aria-label="Square 024: fetch succeeded" data-proof="FETCH-024-OK"><span>024</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-025" data-state="loaded" aria-label="Square 025: fetch succeeded" data-proof="FETCH-025-OK"><span>025</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-026" data-state="loaded" aria-label="Square 026: fetch succeeded" data-proof="FETCH-026-OK"><span>026</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-027" data-state="loaded" aria-label="Square 027: fetch succeeded" data-proof="FETCH-027-OK"><span>027</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-028" data-state="loaded" aria-label="Square 028: fetch succeeded" data-proof="FETCH-028-OK"><span>028</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-029" data-state="loaded" aria-label="Square 029: fetch succeeded" data-proof="FETCH-029-OK"><span>029</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-030" data-state="loaded" aria-label="Square 030: fetch succeeded" data-proof="FETCH-030-OK"><span>030</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-031" data-state="loaded" aria-label="Square 031: fetch succeeded" data-proof="FETCH-031-OK"><span>031</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-032" data-state="loaded" aria-label="Square 032: fetch succeeded" data-proof="FETCH-032-OK"><span>032</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-033" data-state="loaded" aria-label="Square 033: fetch succeeded" data-proof="FETCH-033-OK"><span>033</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-034" data-state="loaded" aria-label="Square 034: fetch succeeded" data-proof="FETCH-034-OK"><span>034</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-035" data-state="loaded" aria-label="Square 035: fetch succeeded" data-proof="FETCH-035-OK"><span>035</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-036" data-state="loaded" aria-label="Square 036: fetch succeeded" data-proof="FETCH-036-OK"><span>036</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-037" data-state="loaded" aria-label="Square 037: fetch succeeded" data-proof="FETCH-037-OK"><span>037</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-038" data-state="loaded" aria-label="Square 038: fetch succeeded" data-proof="FETCH-038-OK"><span>038</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-039" data-state="loaded" aria-label="Square 039: fetch succeeded" data-proof="FETCH-039-OK"><span>039</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-040" data-state="loaded" aria-label="Square 040: fetch succeeded" data-proof="FETCH-040-OK"><span>040</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-041" data-state="loaded" aria-label="Square 041: fetch succeeded" data-proof="FETCH-041-OK"><span>041</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-042" data-state="loaded" aria-label="Square 042: fetch succeeded" data-proof="FETCH-042-OK"><span>042</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-043" data-state="loaded" aria-label="Square 043: fetch succeeded" data-proof="FETCH-043-OK"><span>043</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-044" data-state="loaded" aria-label="Square 044: fetch succeeded" data-proof="FETCH-044-OK"><span>044</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-045" data-state="loaded" aria-label="Square 045: fetch succeeded" data-proof="FETCH-045-OK"><span>045</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-046" data-state="loaded" aria-label="Square 046: fetch succeeded" data-proof="FETCH-046-OK"><span>046</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-047" data-state="loaded" aria-label="Square 047: fetch succeeded" data-proof="FETCH-047-OK"><span>047</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-048" data-state="loaded" aria-label="Square 048: fetch succeeded" data-proof="FETCH-048-OK"><span>048</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-049" data-state="loaded" aria-label="Square 049: fetch succeeded" data-proof="FETCH-049-OK"><span>049</span><span class="mark" aria-hidden="true">✓</span></div>
+<div class="square" id="square-050" data-state="loaded" aria-label="Square 050: fetch succeeded" data-proof="FETCH-050-OK"><span>050</span><span class="mark" aria-hidden="true">✓</span></div>
+</div>
+<p class="legend"><span style="background:#146342"></span> Green = executed/applied   <span style="background:#a52c36"></span> Red = not demonstrated</p>
+</main>
+<script>
+// Measurement only: this inline script never loads test files or changes squares.
+// After window load (and 5s later) it reports which squares are green to /google-render-test/beacon/.
+(function () {
+  var tiles = Array.from(document.querySelectorAll('.square'));
+  function isLoaded(tile) { return tile.dataset.state === 'loaded'; }
+
+  function report(stage) {
+    var bits = tiles.map(function(tile) { return isLoaded(tile) ? 1 : 0; });
+    var hex = '';
+    for (var i = 0; i < bits.length; i += 4) {
+      hex += ((bits[i] << 3) | ((bits[i + 1] || 0) << 2) | ((bits[i + 2] || 0) << 1) | (bits[i + 3] || 0)).toString(16);
+    }
+    var green = bits.reduce(function(a, b) { return a + b; }, 0);
+    try { fetch('/google-render-test/beacon/fetch-050-run06/' + stage + '/' + green + '/' + hex + '/', { cache: 'no-store' }).catch(function() {}); } catch (e) {}
+  }
+  window.addEventListener('load', function() { report('load'); setTimeout(function() { report('late'); }, 5000); setTimeout(function() { report('late10'); }, 10000); });
+  if (window.__fetchDone) window.__fetchDone.then(function() { measure('all fetches settled'); report('settled'); });
+  function measure(stage) {
+    var loaded = tiles.filter(function(tile) { return tile.dataset.state === 'loaded'; }).length;
+    document.getElementById('loaded').textContent = loaded;
+    document.getElementById('missing').textContent = tiles.length - loaded;
+    document.getElementById('measurement').textContent = 'Measured: ' + stage + ' | Run: fetch-050-run06';
+    document.documentElement.dataset.measuredLoaded = loaded;
+  }
+  document.addEventListener('DOMContentLoaded', function() { measure('DOMContentLoaded'); });
+  window.addEventListener('load', function() { measure('window load'); });
+})();
+</script>
+
+
+</body></html>

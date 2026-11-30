@@ -1,0 +1,14 @@
+Search Console URL Inspection (Google index tab), https://www.seoresearch.uk/google-render-test/css.html, read 30 Nov 2026 ~18:20 UTC
+(The URL was renamed to css_complete.html at ~15:49 UTC and now returns 404 on the live site. Google's index still holds the 15:08 crawl.)
+Status: URL is on Google. Page indexing: Page is indexed.
+Crawl: Last crawl 30 Nov 2026, 15:08:29. Crawled as Googlebot smartphone. Crawl allowed: Yes. Page fetch: Successful. Indexing allowed: Yes. User-declared canonical: None.
+Crawled page -> More info -> Page resources: "66/300 couldn't be loaded". Every entry is "Other error", type Stylesheet.
+Failed stylesheets (squares): 2,4,9,20,31,36,37,42,53,62,69,73,76,79,84,100,112,115,118,120,124,126,136,141,144,145,146,150,152,153,154,155,162,169,172,176,178,181,182,184,190,196,198,199,205,206,212,213,214,215,217,221,227,229,237,244,246,252,257,266,271,279,293,296,297,299
+Indexed HTML saved as 2026-11-30T1508Z-css-initial-googlebot-crawled-indexed.html: data-measured-loaded="234" (CSS applied, measured by computed style), "Measured: window load", Run: initial.
+
+Cross-check with CDN logs (2026-11-30T150829961Z-css-mobile-googlebot-crawl.jsonl):
+- Googlebot made 426 requests for 285 distinct stylesheets between 15:08:32.8 and 15:10:47.0.
+- 15 were never requested (53,120,124,155,169,172,176,182,196,206,214,227,257,271,296). All 15 are among the 66 failures.
+- The other 51 failures were requested, but only once each, and only in a late wave: first requested between 15:10:33 and 15:10:40, about 2 minutes after the page fetch.
+- The 234 applied stylesheets were requested in the first wave (141 of them twice, 93 once).
+- Reading: files that arrived in the late wave didn't make it into the render Google indexed.

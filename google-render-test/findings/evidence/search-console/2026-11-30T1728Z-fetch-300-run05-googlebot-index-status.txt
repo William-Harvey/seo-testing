@@ -1,0 +1,9 @@
+Search Console URL Inspection (Google index tab), https://www.seoresearch.uk/google-render-test/fetch-300-run05.html, read 30 Nov 2026 ~18:12 UTC
+Status: URL is on Google. Page indexing: Page is indexed.
+Crawl: Last crawl 30 Nov 2026, 17:28:44. Crawled as Googlebot smartphone. Crawl allowed: Yes. Page fetch: Successful. Indexing allowed: Yes. User-declared canonical: None.
+Crawled page -> More info -> Page resources: "150/303 couldn't be loaded" (303 = 300 fetch() data requests + 3 beacons). JavaScript console messages: "Not available in indexed version".
+Indexed HTML saved as 2026-11-30T1728Z-fetch-300-run05-googlebot-crawled-indexed.html: data-measured-loaded="153", "Measured: all fetches settled"; 25 green squares above 249.
+
+Compared with the beacon: the only beacon set that reached our server from this crawl reported 147 green (settled and late, 17:28:59).
+The indexed version has 153 green, so Google kept a different render, whose beacons never arrived (they were dropped like other fetch() calls).
+153 green + 147 failed data requests = 300; 147 + 3 beacons = 150 failed resources, matching "150/303".

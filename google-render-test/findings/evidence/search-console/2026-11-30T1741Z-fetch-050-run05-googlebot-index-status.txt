@@ -1,0 +1,8 @@
+Search Console URL Inspection (Google index tab), https://www.seoresearch.uk/google-render-test/fetch-050-run05.html, read 30 Nov 2026 ~18:13 UTC
+Status: URL is on Google. Page indexing: Page is indexed.
+Crawl: Last crawl 30 Nov 2026, 17:41:08. Crawled as Googlebot smartphone. Crawl allowed: Yes. Page fetch: Successful. Indexing allowed: Yes. User-declared canonical: None.
+Crawled page -> More info -> Page resources: "10/53 couldn't be loaded" (53 = 50 fetch() data requests + 3 beacons).
+Indexed HTML saved as 2026-11-30T1741Z-fetch-050-run05-googlebot-crawled-indexed.html (counts below).
+No beacon from this crawl reached our server, so the indexed HTML is the only record of what this render ran.
+CDN logs: Googlebot requested 43 of 50 JSON files (not 15, 19, 22, 25, 41, 42, 43).
+Indexed HTML: data-measured-loaded="43", "Measured: all fetches settled"; red squares 15, 19, 22, 25, 41, 42, 43. These are exactly the 7 files Googlebot never requested; every requested file rendered green.

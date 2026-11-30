@@ -67,6 +67,8 @@
       border-radius: 0.5rem;
     }
     .jump:hover { background: var(--green-hover); color: var(--bg); }
+    .jump-secondary { margin-left: 0.5rem; background: transparent; color: var(--green); border: 1px solid var(--green); }
+    .jump-secondary:hover { background: var(--surface); color: var(--green-hover); }
 
     section { margin-top: 3.5rem; }
     h2 {
@@ -197,7 +199,8 @@
       <p class="eyebrow">Google Render Test</p>
       <h1>Does Google Have a 249&#8209;Resource Rendering Limit?</h1>
       <p class="lead">Seven controlled experiments testing whether Google stops loading JavaScript and CSS after 249 external resources.</p>
-      <a class="jump" href="#experiments">Run the experiments ↓</a>
+      <a class="jump" href="/google-render-test/findings/">Read the findings →</a>
+      <a class="jump jump-secondary" href="#experiments">Run the experiments ↓</a>
 
       <section>
         <h2>Why are we conducting this research?</h2>

@@ -1,0 +1,10 @@
+Search Console URL Inspection (Google index tab), https://www.seoresearch.uk/google-render-test/fetch-050-run06.html, read 30 Nov 2026 ~18:15 UTC
+Status: URL is on Google. Page indexing: Page is indexed. Discovery: No referring sitemaps detected.
+Crawl: Last crawl 30 Nov 2026, 17:51:43. Crawled as Googlebot smartphone. Crawl allowed: Yes. Page fetch: Successful. Indexing allowed: Yes. User-declared canonical: None.
+Crawled page -> More info -> Page resources: "13/53 couldn't be loaded" (53 = 50 fetch() data requests + 3 beacons; 13 = 10 data + 3 beacons).
+Indexed HTML saved as 2026-11-30T1751Z-fetch-050-run06-googlebot-crawled-indexed.html: data-measured-loaded="40", "Measured: all fetches settled"; red squares 3, 9, 12, 17, 25, 38, 44, 45, 49, 50.
+
+Which render Google kept: two renders reported via the beacon.
+  Render A (settled 17:51:57, late 17:52:01): 40 green; red 3, 9, 12, 17, 25, 38, 44, 45, 49, 50  <- matches the indexed HTML exactly
+  Render B (settled 17:52:02, late 17:52:03): 39 green; the same red squares plus 48
+Google kept render A, the more complete one. Its red squares are exactly the 10 files Googlebot never requested (CDN logs: 40 distinct requested).
