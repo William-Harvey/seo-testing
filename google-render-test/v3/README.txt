@@ -6,6 +6,20 @@ No build step, framework, external library or database is needed.
 index.html   – 300 separate JS resources; each independently changes one square.
 css.html     – 300 separate CSS resources; each independently styles one square.
 control.html – 300 green squares in static HTML, zero external resource URLs.
+js-absolute.html – 300 JS files referenced by full HTTPS URLs on www.seoresearch.uk.
+css-absolute.html – 300 CSS files referenced by full HTTPS URLs on www.seoresearch.uk.
+js-third-party.html – 300 JS files hosted on www.williamharvey.uk.
+css-third-party.html – 300 CSS files hosted on www.williamharvey.uk.
+
+Third-party variants reference https://www.williamharvey.uk/seo-research/google-render-250-test/js/
+and https://www.williamharvey.uk/seo-research/google-render-250-test/css/.
+Serve these HTML pages on www.seoresearch.uk for a cross-origin test. Ensure the remote files return 200, appropriate content types and matching content. Classic scripts and stylesheet links do not normally need CORS for execution/application; CSP, CORP, COEP and other security policies can block them. Compare network conditions, HTTP status and server logs before attributing failures to a resource limit. CSS is measured through computed styles, not CSSOM access.
+
+The absolute variants assume js/ and css/ are deployed at the domain root:
+https://www.seoresearch.uk/js/ and https://www.seoresearch.uk/css/.
+If deploying in a subdirectory, update the absolute resource URLs accordingly.
+When served from that same origin and directory, relative and absolute URLs resolve
+to the same resource paths. Separate run tokens reduce cross-variant cache reuse.
 
 All styles used for layout and the measurement code are inline. The favicon is a data URL.
 The measurement script is not required to make squares change colour. It records the count at
@@ -14,7 +28,7 @@ For JS, look for data-proof="JS-NNN-EXECUTED" in the rendered HTML. For CSS, use
 and the computed-style counter; stylesheets do not change the HTML DOM directly.
 
 TEST PROTOCOL
-1. Open all three public URLs in a normal browser. Expect 300 green squares on each page.
+1. Open all seven public URLs in a normal browser. Expect 300 green squares on each page.
 2. Run each URL in https://search.google.com/test/rich-results and in Search Console's live URL
    inspection (for a verified property). The pages deliberately have no rich-result structured data.
    A report saying no rich items were detected is not a rendering failure; inspect the tested page.
