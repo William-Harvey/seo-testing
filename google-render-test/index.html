@@ -3,54 +3,369 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Google Render Test | SEO Research</title>
-  <meta name="description" content="Google Render Test: experiments on how Googlebot renders page content.">
+  <title>Does Google Have a 249-Resource Rendering Limit? | SEO Research</title>
+  <meta name="description" content="Independent experiments testing whether Google's Web Rendering Service stops loading JavaScript and CSS after 249 external resources.">
   <link rel="canonical" href="https://www.seoresearch.uk/google-render-test/">
   <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --green: #3fb950;
+      --green-hover: #56d364;
+      --red: #f85149;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
-      min-height: 100vh;
-      background: #0d1117;
-      color: #f0f3f6;
+      background: var(--bg);
+      color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.6;
+      font-size: 1.0625rem;
+      line-height: 1.7;
     }
-    main { max-width: 40rem; margin: 0 auto; padding: 4rem 1.5rem; }
-    a { color: #3fb950; }
-    .home { color: #8b949e; font-size: 0.875rem; }
-    h1 { font-size: 2.5rem; letter-spacing: -0.03em; margin: 0.5rem 0 1.5rem; }
-    .buttons { display: flex; flex-direction: column; gap: 1rem; }
-    .button {
-      display: block;
-      padding: 1.25rem 1.5rem;
-      background: #3fb950;
-      color: #0d1117;
-      font-size: 1.5rem;
+    a { color: var(--green); text-underline-offset: 3px; }
+    a:hover { color: var(--green-hover); }
+
+    .site-header { padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border); }
+    .logo { color: var(--text); text-decoration: none; font-weight: 800; font-size: 1.125rem; letter-spacing: -0.03em; }
+    .logo span { color: var(--green); }
+    .logo:hover { color: var(--text); }
+
+    main { max-width: 46rem; margin: 0 auto; padding: 3.5rem 1.5rem 5rem; }
+
+    .eyebrow {
+      margin: 0 0 0.75rem;
+      color: var(--green);
+      font-size: 0.8125rem;
       font-weight: 700;
-      text-align: center;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0 0 1.25rem;
+      font-size: clamp(2rem, 6vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      text-wrap: balance;
+    }
+    .lead { margin: 0 0 1.5rem; font-size: 1.25rem; color: #c9d1d9; }
+    .jump {
+      display: inline-block;
+      padding: 0.6rem 1.1rem;
+      background: var(--green);
+      color: var(--bg);
+      font-weight: 700;
+      font-size: 0.9375rem;
       text-decoration: none;
       border-radius: 0.5rem;
     }
-    .button:hover, .button:focus-visible { background: #56d364; }
-    .divider { width: 100%; margin: 0.75rem 0; border: 0; border-top: 1px solid #30363d; }
+    .jump:hover { background: var(--green-hover); color: var(--bg); }
+
+    section { margin-top: 3.5rem; }
+    h2 {
+      margin: 0 0 1rem;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    p { margin: 0 0 1rem; }
+    ul, ol { margin: 0 0 1rem; padding-left: 1.25rem; }
+    li { margin-bottom: 0.35rem; }
+    li::marker { color: var(--muted); }
+
+    .columns { columns: 2 14rem; column-gap: 2rem; }
+    .columns li { break-inside: avoid; }
+
+    .legend { list-style: none; padding: 0; }
+    .legend li { display: flex; gap: 0.75rem; align-items: baseline; }
+    .swatch {
+      flex: none;
+      width: 0.9rem;
+      height: 0.9rem;
+      border-radius: 3px;
+      transform: translateY(0.1rem);
+    }
+    .swatch.green { background: #146342; }
+    .swatch.red { background: #a52c36; }
+
+    .highlight {
+      padding: 1rem 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--green);
+      border-radius: 0.5rem;
+    }
+    .highlight p:last-child { margin: 0; }
+
+    /* Experiments table */
+    .experiments { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+    .experiments th {
+      padding: 0 0.75rem 0.6rem;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .experiments td { padding: 0.85rem 0.75rem; vertical-align: middle; }
+    .experiments th:first-child, .experiments td:first-child { padding-left: 0; }
+    .experiments th:last-child, .experiments td:last-child { padding-right: 0; }
+    .experiments tbody + tbody { border-top: 1px solid var(--border); }
+    .experiments tbody tr:first-child td { padding-top: 1.1rem; }
+    .experiments tbody tr:last-child td { padding-bottom: 1.1rem; }
+    .experiments .name { font-weight: 700; white-space: nowrap; }
+    .experiments .desc { color: #c9d1d9; }
+    .experiments .count { text-align: right; font-variant-numeric: tabular-nums; }
+    .experiments th.count { text-align: right; }
+    .experiments .action { text-align: right; width: 1%; }
+    .btn {
+      display: inline-block;
+      padding: 0.4rem 0.8rem;
+      background: var(--green);
+      color: var(--bg);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      border-radius: 0.375rem;
+    }
+    .btn:hover, .btn:focus-visible { background: var(--green-hover); color: var(--bg); }
+    .table-note { margin-top: 1rem; color: var(--muted); font-size: 0.9375rem; }
+
+    .callout {
+      padding: 1.25rem 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+    }
+    .callout h2 { margin-top: 0; }
+    .callout p:last-child { margin: 0; }
+
+    .source {
+      display: block;
+      padding: 1rem 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      text-decoration: none;
+    }
+    .source:hover { border-color: var(--green); }
+    .source strong { display: block; color: var(--text); }
+    .source span { color: var(--muted); font-size: 0.9375rem; }
+
+    footer { border-top: 1px solid var(--border); padding: 2rem 1.5rem; text-align: center; color: var(--muted); font-size: 0.875rem; }
+
+    @media (max-width: 640px) {
+      main { padding-top: 2.5rem; }
+      .lead { font-size: 1.125rem; }
+      .experiments thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .experiments tbody, .experiments tr, .experiments td { display: block; }
+      .experiments tr {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas: "name action" "desc action" "count action";
+        column-gap: 1rem;
+        align-items: center;
+        padding: 0.9rem 0;
+      }
+      .experiments td, .experiments tbody tr:first-child td, .experiments tbody tr:last-child td { padding: 0; }
+      .experiments .name { grid-area: name; }
+      .experiments .desc { grid-area: desc; }
+      .experiments .count { grid-area: count; text-align: left; color: var(--muted); font-size: 0.875rem; }
+      .experiments .count::after { content: " external resources"; }
+      .experiments .action { grid-area: action; width: auto; }
+    }
   </style>
 </head>
 <body>
+  <header class="site-header">
+    <a class="logo" href="/">SEO <span>Research</span></a>
+  </header>
+
   <main>
-    <a class="home" href="/">← SEO Research</a>
-    <h1>Google Render Test</h1>
-    <nav class="buttons">
-      <a class="button" href="/google-render-test/v3/control.html">HTML control</a>
-      <hr class="divider">
-      <a class="button" href="/google-render-test/v3/">JavaScript test (relative URLs)</a>
-      <a class="button" href="/google-render-test/v3/css.html">CSS test (relative URLs)</a>
-      <hr class="divider">
-      <a class="button" href="/google-render-test/v3/js-absolute.html">JavaScript test (absolute URLs)</a>
-      <a class="button" href="/google-render-test/v3/css-absolute.html">CSS test (absolute URLs)</a>
-      <hr class="divider">
-      <a class="button" href="/google-render-test/v3/js-third-party.html">JavaScript test (third-party)</a>
-      <a class="button" href="/google-render-test/v3/css-third-party.html">CSS test (third-party)</a>
-    </nav>
+    <article>
+      <p class="eyebrow">Google Render Test</p>
+      <h1>Does Google Have a 249&#8209;Resource Rendering Limit?</h1>
+      <p class="lead">Seven controlled experiments testing whether Google stops loading JavaScript and CSS after 249 external resources.</p>
+      <a class="jump" href="#experiments">Run the experiments ↓</a>
+
+      <section>
+        <h2>Why are we conducting this research?</h2>
+        <p>Recent independent research by Franz Enzenhofer suggests that Google's Web Rendering Service may impose a limit of 249 external resources when rendering a web page.</p>
+        <p>If confirmed, this could have significant implications for technical SEO, particularly for large enterprise websites, JavaScript-heavy applications and websites that rely on third-party resources.</p>
+        <p>Modern websites can request hundreds of individual resources, including JavaScript, CSS, images, fonts, tracking scripts and API requests. If Google stops loading resources after reaching a fixed limit, critical page content and functionality could fail to render.</p>
+        <p>This could affect:</p>
+        <ul class="columns">
+          <li>Primary page content</li>
+          <li>Internal links and navigation</li>
+          <li>Structured data</li>
+          <li>Dynamically generated metadata</li>
+          <li>Product and service information</li>
+          <li>Client-side rendering and hydration</li>
+          <li>Search visibility and indexing</li>
+        </ul>
+        <p>The purpose of this independent research is to reproduce the original findings, investigate whether the limit exists and establish whether resource type or hosting location influences Google's rendering behaviour.</p>
+      </section>
+
+      <section>
+        <h2>How is the experiment conducted?</h2>
+        <p>Each test page contains 300 individually numbered squares.</p>
+        <p>Every square starts red and depends on its own unique external JavaScript or CSS file to turn green. No individual resource controls more than one square.</p>
+        <ul class="legend">
+          <li><span class="swatch green" aria-hidden="true"></span><span><strong>Green:</strong> The resource has successfully executed or been applied.</span></li>
+          <li><span class="swatch red" aria-hidden="true"></span><span><strong>Red:</strong> The expected effect of the resource has not been observed.</span></li>
+        </ul>
+        <p>This provides a simple visual representation of rendering completeness, supported by inspection of the rendered HTML, resource reports and, where available, server access logs.</p>
+        <div class="highlight">
+          <p>If the reported 249-resource limit is reproduced, we may see 249 green squares and 51 red squares.</p>
+        </div>
+      </section>
+
+      <section id="experiments">
+        <h2>The seven experiments</h2>
+        <table class="experiments">
+          <thead>
+            <tr>
+              <th scope="col">Experiment</th>
+              <th scope="col">Description</th>
+              <th scope="col" class="count">Resources</th>
+              <th scope="col" class="action"><span hidden>Test page</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="name">Control</td>
+              <td class="desc">Static HTML with inline styling</td>
+              <td class="count">0</td>
+              <td class="action"><a class="btn" href="/google-render-test/v3/control.html">Open test</a></td>
+            </tr>
+          </tbody>
+          <tbody>
+            <tr>
+              <td class="name">Relative JavaScript</td>
+              <td class="desc">Same-domain relative URLs</td>
+              <td class="count">300</td>
+              <td class="action"><a class="btn" href="/google-render-test/v3/">Open test</a></td>
+            </tr>
+            <tr>
+              <td class="name">Relative CSS</td>
+              <td class="desc">Same-domain relative URLs</td>
+              <td class="count">300</td>
+              <td class="action"><a class="btn" href="/google-render-test/v3/css.html">Open test</a></td>
+            </tr>
+          </tbody>
+          <tbody>
+            <tr>
+              <td class="name">Absolute JavaScript</td>
+              <td class="desc">Same-domain absolute URLs</td>
+              <td class="count">300</td>
+              <td class="action"><a class="btn" href="/google-render-test/v3/js-absolute.html">Open test</a></td>
+            </tr>
+            <tr>
+              <td class="name">Absolute CSS</td>
+              <td class="desc">Same-domain absolute URLs</td>
+              <td class="count">300</td>
+              <td class="action"><a class="btn" href="/google-render-test/v3/css-absolute.html">Open test</a></td>
+            </tr>
+          </tbody>
+          <tbody>
+            <tr>
+              <td class="name">Third-party JavaScript</td>
+              <td class="desc">Resources hosted on a separate domain</td>
+              <td class="count">300</td>
+              <td class="action"><a class="btn" href="/google-render-test/v3/js-third-party.html">Open test</a></td>
+            </tr>
+            <tr>
+              <td class="name">Third-party CSS</td>
+              <td class="desc">Resources hosted on a separate domain</td>
+              <td class="count">300</td>
+              <td class="action"><a class="btn" href="/google-render-test/v3/css-third-party.html">Open test</a></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">The third-party experiments load resources from www.williamharvey.uk, while the test pages are hosted on www.seoresearch.uk.</p>
+      </section>
+
+      <section>
+        <h2>Maintaining experimental integrity</h2>
+        <p>To minimise external influences, the test pages have been deliberately kept simple.</p>
+        <ul class="columns">
+          <li>No JavaScript frameworks</li>
+          <li>No analytics or tracking scripts</li>
+          <li>No Google Tag Manager</li>
+          <li>No external fonts</li>
+          <li>No lazy loading</li>
+          <li>No artificial loading delays</li>
+          <li>No unnecessary external dependencies</li>
+          <li>Consistent resource sizes within each test type</li>
+          <li>Unique resource URLs to help control caching</li>
+          <li>Identical visual layouts across experiments</li>
+        </ul>
+        <p>Each page is first tested in a standard Chrome browser to establish a baseline before being submitted to Google's rendering tools.</p>
+      </section>
+
+      <section>
+        <h2>How are the results verified?</h2>
+        <p>The experiments use several methods of verification:</p>
+        <ol>
+          <li>Standard Chrome browser rendering.</li>
+          <li>Google Rich Results Test.</li>
+          <li>Google Search Console live URL inspection.</li>
+          <li>Rendered HTML inspection.</li>
+          <li>Screenshot comparisons.</li>
+          <li>Resource request and failure analysis.</li>
+          <li>Server access log analysis, where available.</li>
+          <li>Natural Googlebot crawling and indexing tests.</li>
+        </ol>
+        <p>Each experiment should be repeated using fresh resource URLs to reduce the influence of caching and identify inconsistent results.</p>
+      </section>
+
+      <section>
+        <h2>Questions this research aims to answer</h2>
+        <ul>
+          <li>Does Google enforce a fixed resource rendering limit?</li>
+          <li>Is the limit exactly 249 resources?</li>
+          <li>Does the initial HTML document count towards the limit?</li>
+          <li>Are JavaScript and CSS treated differently?</li>
+          <li>Does Google distinguish between relative and absolute URLs?</li>
+          <li>Are first-party and third-party resources treated differently?</li>
+          <li>Is the limit applied across all domains or individually per domain?</li>
+          <li>Does resource discovery order influence which files are loaded?</li>
+          <li>Is the behaviour consistent across repeated tests?</li>
+          <li>Does the same restriction apply to Google's production indexing infrastructure?</li>
+        </ul>
+      </section>
+
+      <section class="callout">
+        <h2>Research limitations</h2>
+        <p>Google has not officially confirmed a 249-resource rendering limit.</p>
+        <p>Results from Google's Rich Results Test and Search Console's live inspection tool do not necessarily represent the behaviour of Google's production indexing infrastructure.</p>
+        <p>A red square also does not independently prove that a resource was never downloaded. The resource may have failed to execute, been blocked or not been applied.</p>
+        <p>The research will therefore distinguish between observed behaviour, independently verified findings and unconfirmed hypotheses.</p>
+        <p>The objective is not to prove that the original research is correct, but to establish what can be independently reproduced through controlled, transparent and repeatable experimentation.</p>
+      </section>
+
+      <section>
+        <h2>Original research</h2>
+        <p>This experiment was inspired by Franz Enzenhofer's research:</p>
+        <a class="source" href="https://www.fullstackoptimization.com/a/googlebot-249-file-rendering-limit">
+          <strong>Googlebot's 249 File Rendering Limit</strong>
+          <span>fullstackoptimization.com</span>
+        </a>
+        <p style="margin-top: 1.5rem">All seven test pages are publicly accessible so that developers, technical SEO professionals and researchers can reproduce the experiments and independently evaluate the findings.</p>
+      </section>
+    </article>
   </main>
+
+  <footer>
+    <a href="/">SEO Research</a> · www.seoresearch.uk
+  </footer>
 </body>
 </html>
