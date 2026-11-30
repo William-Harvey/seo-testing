@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google rendering experiment (150 files) – fetch()</title>
+<link rel="icon" href="data:,">
+<style>
+:root { color-scheme: light; font: 14px/1.35 system-ui, sans-serif; color: #172333; background: #f5f7fa; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 850px; margin: 0 auto; padding: 12px; }
+h1 { font-size: clamp(19px, 4vw, 28px); line-height: 1.2; margin: 5px 0 6px; }
+p { margin: 4px 0 9px; }
+nav { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; }
+a { color: #174b80; text-underline-offset: 2px; }
+nav [aria-current] { color: #172333; font-weight: 700; text-decoration: none; }
+.summary { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; margin: 10px 0 6px; }
+.stat { background: white; border: 1px solid #d6dce4; border-radius: 5px; padding: 6px 9px; }
+.stat small { display: block; font-size: 11px; color: #4c5b6b; }
+.stat strong { display: block; font-size: 24px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+#loaded { color: #146342; } #missing { color: #9e3030; }
+#measurement { font-size: 11px; color: #4c5b6b; margin: 3px 0 7px; }
+.grid { display: grid; grid-template-columns: repeat(20,minmax(0,1fr)); gap: 3px; }
+.square { --resource-loaded: 0; --tile-bg: #a52c36; --symbol: "–"; background: var(--tile-bg); color: #fff; aspect-ratio: 1; border-radius: 3px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: clamp(8px, 1.8vw, 12px); font-variant-numeric: tabular-nums; line-height: 1.05; }
+.square[data-state="loaded"] { --resource-loaded: 1; --tile-bg: #146342; --symbol: "✓"; }
+.mark { font-size: 1em; font-weight: bold; }
+.css-test .mark::after { content: var(--symbol); }
+.legend { font-size: 12px; margin-top: 8px; }
+.legend span { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 3px; }
+@media(max-width: 550px) { main { padding: 8px; } .grid { grid-template-columns: repeat(15,minmax(0,1fr)); gap: 2px; } .stat { padding: 4px 6px; } .stat strong { font-size: 21px; } }
+/* site theme: page chrome only; square styles above are unchanged */
+:root { color-scheme: dark; color: #e6edf3; background: #0d1117; }
+a { color: #3fb950; }
+nav { gap: 6px; }
+nav a { padding: 3px 9px; border: 1px solid #30363d; border-radius: 99px; text-decoration: none; }
+nav [aria-current] { color: #0d1117; background: #3fb950; border-color: #3fb950; }
+.stat { background: #161b22; border-color: #30363d; }
+.stat small, #measurement, .legend { color: #8b949e; }
+#loaded { color: #3fb950; } #missing { color: #f85149; }
+</style>
+
+<script>
+// Test loader: requests each square's own JSON file with fetch(); a square turns green only when its own file arrives intact.
+(function () {
+  window.__fetchDone = Promise.allSettled(Array.from({ length: 150 }, function (_, k) {
+    var id = String(k + 1).padStart(3, '0');
+    return fetch('fetch-150-run06/square-' + id + '.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+      if (d.square !== k + 1) return;
+      var go = function () {
+        var tile = document.getElementById('square-' + id);
+        tile.setAttribute('data-state', 'loaded');
+        tile.setAttribute('data-proof', 'FETCH-' + id + '-OK');
+        tile.setAttribute('aria-label', 'Square ' + id + ': fetch succeeded');
+        tile.querySelector('.mark').textContent = '✓';
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+    });
+  }));
+})();
+</script>
+</head>
+<body class="js-test">
+<main>
+<nav aria-label="Experiments"><a href="fetch-050-run06.html">fetch() 50</a> <a href="fetch-150-run06.html" aria-current="page">fetch() 150</a> <a href="fetch-300-run06.html">fetch() 300</a></nav>
+<h1>fetch() rendering experiment</h1>
+<p>150 independent fetch() requests for JSON files. Each response turns only its own square green when it arrives.</p>
+<div class="summary" aria-label="Resource results">
+  <div class="stat"><small>Squares</small><strong>150</strong></div>
+  <div class="stat"><small>Green / loaded</small><strong id="loaded">—</strong></div>
+  <div class="stat"><small>Red / missing</small><strong id="missing">—</strong></div>
+</div>
+<p id="measurement">Awaiting measurement | Run: fetch-150-run06</p>
+<div class="grid" aria-label="150 independent squares">
+<div class="square" id="square-001" data-state="pending" aria-label="Square 001"><span>001</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-002" data-state="pending" aria-label="Square 002"><span>002</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-003" data-state="pending" aria-label="Square 003"><span>003</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-004" data-state="pending" aria-label="Square 004"><span>004</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-005" data-state="pending" aria-label="Square 005"><span>005</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-006" data-state="pending" aria-label="Square 006"><span>006</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-007" data-state="pending" aria-label="Square 007"><span>007</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-008" data-state="pending" aria-label="Square 008"><span>008</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-009" data-state="pending" aria-label="Square 009"><span>009</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-010" data-state="pending" aria-label="Square 010"><span>010</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-011" data-state="pending" aria-label="Square 011"><span>011</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-012" data-state="pending" aria-label="Square 012"><span>012</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-013" data-state="pending" aria-label="Square 013"><span>013</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-014" data-state="pending" aria-label="Square 014"><span>014</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-015" data-state="pending" aria-label="Square 015"><span>015</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-016" data-state="pending" aria-label="Square 016"><span>016</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-017" data-state="pending" aria-label="Square 017"><span>017</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-018" data-state="pending" aria-label="Square 018"><span>018</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-019" data-state="pending" aria-label="Square 019"><span>019</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-020" data-state="pending" aria-label="Square 020"><span>020</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-021" data-state="pending" aria-label="Square 021"><span>021</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-022" data-state="pending" aria-label="Square 022"><span>022</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-023" data-state="pending" aria-label="Square 023"><span>023</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-024" data-state="pending" aria-label="Square 024"><span>024</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-025" data-state="pending" aria-label="Square 025"><span>025</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-026" data-state="pending" aria-label="Square 026"><span>026</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-027" data-state="pending" aria-label="Square 027"><span>027</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-028" data-state="pending" aria-label="Square 028"><span>028</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-029" data-state="pending" aria-label="Square 029"><span>029</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-030" data-state="pending" aria-label="Square 030"><span>030</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-031" data-state="pending" aria-label="Square 031"><span>031</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-032" data-state="pending" aria-label="Square 032"><span>032</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-033" data-state="pending" aria-label="Square 033"><span>033</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-034" data-state="pending" aria-label="Square 034"><span>034</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-035" data-state="pending" aria-label="Square 035"><span>035</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-036" data-state="pending" aria-label="Square 036"><span>036</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-037" data-state="pending" aria-label="Square 037"><span>037</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-038" data-state="pending" aria-label="Square 038"><span>038</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-039" data-state="pending" aria-label="Square 039"><span>039</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-040" data-state="pending" aria-label="Square 040"><span>040</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-041" data-state="pending" aria-label="Square 041"><span>041</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-042" data-state="pending" aria-label="Square 042"><span>042</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-043" data-state="pending" aria-label="Square 043"><span>043</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-044" data-state="pending" aria-label="Square 044"><span>044</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-045" data-state="pending" aria-label="Square 045"><span>045</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-046" data-state="pending" aria-label="Square 046"><span>046</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-047" data-state="pending" aria-label="Square 047"><span>047</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-048" data-state="pending" aria-label="Square 048"><span>048</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-049" data-state="pending" aria-label="Square 049"><span>049</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-050" data-state="pending" aria-label="Square 050"><span>050</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-051" data-state="pending" aria-label="Square 051"><span>051</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-052" data-state="pending" aria-label="Square 052"><span>052</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-053" data-state="pending" aria-label="Square 053"><span>053</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-054" data-state="pending" aria-label="Square 054"><span>054</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-055" data-state="pending" aria-label="Square 055"><span>055</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-056" data-state="pending" aria-label="Square 056"><span>056</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-057" data-state="pending" aria-label="Square 057"><span>057</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-058" data-state="pending" aria-label="Square 058"><span>058</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-059" data-state="pending" aria-label="Square 059"><span>059</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-060" data-state="pending" aria-label="Square 060"><span>060</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-061" data-state="pending" aria-label="Square 061"><span>061</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-062" data-state="pending" aria-label="Square 062"><span>062</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-063" data-state="pending" aria-label="Square 063"><span>063</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-064" data-state="pending" aria-label="Square 064"><span>064</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-065" data-state="pending" aria-label="Square 065"><span>065</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-066" data-state="pending" aria-label="Square 066"><span>066</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-067" data-state="pending" aria-label="Square 067"><span>067</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-068" data-state="pending" aria-label="Square 068"><span>068</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-069" data-state="pending" aria-label="Square 069"><span>069</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-070" data-state="pending" aria-label="Square 070"><span>070</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-071" data-state="pending" aria-label="Square 071"><span>071</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-072" data-state="pending" aria-label="Square 072"><span>072</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-073" data-state="pending" aria-label="Square 073"><span>073</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-074" data-state="pending" aria-label="Square 074"><span>074</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-075" data-state="pending" aria-label="Square 075"><span>075</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-076" data-state="pending" aria-label="Square 076"><span>076</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-077" data-state="pending" aria-label="Square 077"><span>077</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-078" data-state="pending" aria-label="Square 078"><span>078</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-079" data-state="pending" aria-label="Square 079"><span>079</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-080" data-state="pending" aria-label="Square 080"><span>080</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-081" data-state="pending" aria-label="Square 081"><span>081</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-082" data-state="pending" aria-label="Square 082"><span>082</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-083" data-state="pending" aria-label="Square 083"><span>083</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-084" data-state="pending" aria-label="Square 084"><span>084</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-085" data-state="pending" aria-label="Square 085"><span>085</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-086" data-state="pending" aria-label="Square 086"><span>086</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-087" data-state="pending" aria-label="Square 087"><span>087</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-088" data-state="pending" aria-label="Square 088"><span>088</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-089" data-state="pending" aria-label="Square 089"><span>089</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-090" data-state="pending" aria-label="Square 090"><span>090</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-091" data-state="pending" aria-label="Square 091"><span>091</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-092" data-state="pending" aria-label="Square 092"><span>092</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-093" data-state="pending" aria-label="Square 093"><span>093</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-094" data-state="pending" aria-label="Square 094"><span>094</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-095" data-state="pending" aria-label="Square 095"><span>095</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-096" data-state="pending" aria-label="Square 096"><span>096</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-097" data-state="pending" aria-label="Square 097"><span>097</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-098" data-state="pending" aria-label="Square 098"><span>098</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-099" data-state="pending" aria-label="Square 099"><span>099</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-100" data-state="pending" aria-label="Square 100"><span>100</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-101" data-state="pending" aria-label="Square 101"><span>101</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-102" data-state="pending" aria-label="Square 102"><span>102</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-103" data-state="pending" aria-label="Square 103"><span>103</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-104" data-state="pending" aria-label="Square 104"><span>104</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-105" data-state="pending" aria-label="Square 105"><span>105</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-106" data-state="pending" aria-label="Square 106"><span>106</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-107" data-state="pending" aria-label="Square 107"><span>107</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-108" data-state="pending" aria-label="Square 108"><span>108</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-109" data-state="pending" aria-label="Square 109"><span>109</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-110" data-state="pending" aria-label="Square 110"><span>110</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-111" data-state="pending" aria-label="Square 111"><span>111</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-112" data-state="pending" aria-label="Square 112"><span>112</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-113" data-state="pending" aria-label="Square 113"><span>113</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-114" data-state="pending" aria-label="Square 114"><span>114</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-115" data-state="pending" aria-label="Square 115"><span>115</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-116" data-state="pending" aria-label="Square 116"><span>116</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-117" data-state="pending" aria-label="Square 117"><span>117</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-118" data-state="pending" aria-label="Square 118"><span>118</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-119" data-state="pending" aria-label="Square 119"><span>119</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-120" data-state="pending" aria-label="Square 120"><span>120</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-121" data-state="pending" aria-label="Square 121"><span>121</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-122" data-state="pending" aria-label="Square 122"><span>122</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-123" data-state="pending" aria-label="Square 123"><span>123</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-124" data-state="pending" aria-label="Square 124"><span>124</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-125" data-state="pending" aria-label="Square 125"><span>125</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-126" data-state="pending" aria-label="Square 126"><span>126</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-127" data-state="pending" aria-label="Square 127"><span>127</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-128" data-state="pending" aria-label="Square 128"><span>128</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-129" data-state="pending" aria-label="Square 129"><span>129</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-130" data-state="pending" aria-label="Square 130"><span>130</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-131" data-state="pending" aria-label="Square 131"><span>131</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-132" data-state="pending" aria-label="Square 132"><span>132</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-133" data-state="pending" aria-label="Square 133"><span>133</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-134" data-state="pending" aria-label="Square 134"><span>134</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-135" data-state="pending" aria-label="Square 135"><span>135</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-136" data-state="pending" aria-label="Square 136"><span>136</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-137" data-state="pending" aria-label="Square 137"><span>137</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-138" data-state="pending" aria-label="Square 138"><span>138</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-139" data-state="pending" aria-label="Square 139"><span>139</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-140" data-state="pending" aria-label="Square 140"><span>140</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-141" data-state="pending" aria-label="Square 141"><span>141</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-142" data-state="pending" aria-label="Square 142"><span>142</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-143" data-state="pending" aria-label="Square 143"><span>143</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-144" data-state="pending" aria-label="Square 144"><span>144</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-145" data-state="pending" aria-label="Square 145"><span>145</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-146" data-state="pending" aria-label="Square 146"><span>146</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-147" data-state="pending" aria-label="Square 147"><span>147</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-148" data-state="pending" aria-label="Square 148"><span>148</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-149" data-state="pending" aria-label="Square 149"><span>149</span><span class="mark" aria-hidden="true">–</span></div>
+<div class="square" id="square-150" data-state="pending" aria-label="Square 150"><span>150</span><span class="mark" aria-hidden="true">–</span></div>
+</div>
+<p class="legend"><span style="background:#146342"></span> Green = executed/applied &nbsp; <span style="background:#a52c36"></span> Red = not demonstrated</p>
+</main>
+<script>
+// Measurement only: this inline script never loads test files or changes squares.
+// After window load (and 5s later) it reports which squares are green to /google-render-test/beacon/.
+(function () {
+  var tiles = Array.from(document.querySelectorAll('.square'));
+  function isLoaded(tile) { return tile.dataset.state === 'loaded'; }
+
+  function report(stage) {
+    var bits = tiles.map(function(tile) { return isLoaded(tile) ? 1 : 0; });
+    var hex = '';
+    for (var i = 0; i < bits.length; i += 4) {
+      hex += ((bits[i] << 3) | ((bits[i + 1] || 0) << 2) | ((bits[i + 2] || 0) << 1) | (bits[i + 3] || 0)).toString(16);
+    }
+    var green = bits.reduce(function(a, b) { return a + b; }, 0);
+    try { fetch('/google-render-test/beacon/fetch-150-run06/' + stage + '/' + green + '/' + hex + '/', { cache: 'no-store' }).catch(function() {}); } catch (e) {}
+  }
+  window.addEventListener('load', function() { report('load'); setTimeout(function() { report('late'); }, 5000); setTimeout(function() { report('late10'); }, 10000); });
+  if (window.__fetchDone) window.__fetchDone.then(function() { measure('all fetches settled'); report('settled'); });
+  function measure(stage) {
+    var loaded = tiles.filter(function(tile) { return tile.dataset.state === 'loaded'; }).length;
+    document.getElementById('loaded').textContent = loaded;
+    document.getElementById('missing').textContent = tiles.length - loaded;
+    document.getElementById('measurement').textContent = 'Measured: ' + stage + ' | Run: fetch-150-run06';
+    document.documentElement.dataset.measuredLoaded = loaded;
+  }
+  document.addEventListener('DOMContentLoaded', function() { measure('DOMContentLoaded'); });
+  window.addEventListener('load', function() { measure('window load'); });
+})();
+</script>
+</body>
+</html>
