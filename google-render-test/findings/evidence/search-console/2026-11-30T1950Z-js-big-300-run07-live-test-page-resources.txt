@@ -1,0 +1,1 @@
+Search Console live test, js-big-300-run07.html, 30 Nov 2026 19:49 UTC: Page resources '53/302 couldn't be loaded' (scripts 250-300 + 2 beacons). Rendered HTML: data-measured-loaded=249, squares 1-249 green including square 1 (the 9.1MB TypeScript compiler); both mobile and desktop requested exactly squares 1-249 (CDN logs).
