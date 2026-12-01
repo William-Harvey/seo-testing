@@ -44,6 +44,15 @@
           "value": "no-store"
         }
       ]
+    },
+    {
+      "source": "/google-render-test/stable-files-(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ]
 }

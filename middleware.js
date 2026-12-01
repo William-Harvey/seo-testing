@@ -11,7 +11,7 @@ export default function middleware(request) {
   const url = new URL(request.url);
   const host = url.hostname;
   // LLM render test: log every request with IP and user agent (Vercel runtime logs), so each AI fetcher can be identified and verified.
-  if (url.pathname.startsWith('/llm-render-test/') && host === 'www.seoresearch.uk') {
+  if ((url.pathname.startsWith('/llm-render-test/') || url.pathname.startsWith('/google-render-test/stable-') || url.pathname.startsWith('/google-render-test/beacon/stable-')) && host === 'www.seoresearch.uk') {
     const h = request.headers;
     console.log(JSON.stringify({ llmtest: true, t: new Date().toISOString(), path: url.pathname + url.search,
       ip: h.get('x-real-ip') || (h.get('x-forwarded-for') || '').split(',')[0].trim(), ua: h.get('user-agent') || '',
