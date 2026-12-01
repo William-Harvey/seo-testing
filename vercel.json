@@ -32,32 +32,5 @@
         }
       ]
     }
-  ],
-  "redirects": [
-    {
-      "source": "/google-render-test/findings",
-      "destination": "https://www.williamharvey.uk/thoughts/seo-testing/googlebot-skips-javascript-files/",
-      "permanent": true
-    },
-    {
-      "source": "/google-render-test/findings/",
-      "destination": "https://www.williamharvey.uk/thoughts/seo-testing/googlebot-skips-javascript-files/",
-      "permanent": true
-    },
-    {
-      "source": "/google-render-test/findings/index.html",
-      "destination": "https://www.williamharvey.uk/thoughts/seo-testing/googlebot-skips-javascript-files/",
-      "permanent": true
-    },
-    {
-      "source": "/google-render-test/findings/javascript-text-in-search",
-      "destination": "https://www.williamharvey.uk/thoughts/seo-testing/googlebot-skips-javascript-files/",
-      "permanent": true
-    },
-    {
-      "source": "/google-render-test/findings/javascript-text-in-search/(.*)",
-      "destination": "https://www.williamharvey.uk/thoughts/seo-testing/googlebot-skips-javascript-files/",
-      "permanent": true
-    }
   ]
 }
