@@ -64,7 +64,7 @@ Each run (`v1`, `v2`, `v3`) uses new URLs for every page and resource, so cached
 - CPU: moderate work should be fine; very long tasks may cut the render short.
 - Hydration: the indexed copy should reflect the client's final DOM (removed text gone, replaced text new).
 - Unfinished requests: a 90-second request may delay or cut the snapshot.
-- Weight: per-resource limits are documented (15 MB per fetched file); whether a total limit exists is open.
+- Weight: Google documents a size limit per fetched file (checked and quoted in the report); whether a total limit exists is open. Our largest file is 1 MB, below any documented per-file limit.
 - Any of these may show nothing: a clean null result is also reported.
 
 ## Limitations
