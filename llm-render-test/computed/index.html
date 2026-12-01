@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Pellbrook salt bridge</title>
+<meta name="description" content="The Pellbrook salt bridge is a fictional footbridge used for an SEO research test.">
+<link rel="canonical" href="https://www.seoresearch.uk/llm-render-test/computed/">
+<style>body{margin:0;background:#0d1117;color:#e6edf3;font:17px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif} main{max-width:44rem;margin:0 auto;padding:3rem 1.25rem} h1{font-size:2rem;line-height:1.2;margin:0 0 1rem} a{color:#3fb950} .note{color:#8b949e;font-size:.9rem;border-top:1px solid #30363d;margin-top:2.5rem;padding-top:1rem}</style>
+<link rel="stylesheet" href="/llm-render-test/computed/style.css">
+</head>
+<body>
+<main>
+<h1>The Pellbrook salt bridge</h1>
+<p>The Pellbrook salt bridge crosses the old evaporation pans on the edge of the marsh. It was built so that salt carts could cross at high tide.</p>
+<p id="fact-html">The bridge was designed by a surveyor called Bioziqual.</p>
+<div id="probe"></div>
+<div id="facts"></div>
+<p class="note">This page is part of an SEO research test about how AI assistants read web pages. The Pellbrook salt bridge is fictional.</p>
+</main>
+<script>
+(function () {
+  var BASE = '/llm-render-test/computed/', KEYS = ['c_js', 'c_fetch', 'c_delay1'];
+  var facts = document.getElementById('facts');
+  function add(id, text) { var p = document.createElement('p'); p.id = 'fact-' + id; p.textContent = text; facts.appendChild(p); }
+  function key() {
+    var salt = getComputedStyle(document.documentElement).getPropertyValue('--salt').trim().replace(/^["']|["']$/g, '');
+    var w = document.getElementById('probe').offsetWidth;
+    var k = []; for (var i = 0; i < salt.length; i++) k.push(salt.charCodeAt(i));
+    return k.concat([w % 256, (w * 7) % 256, (w * 13) % 256]);
+  }
+  function dec(b) { var k = key(), s = ''; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i] ^ k[i % k.length]); return s; }
+  window.addEventListener('load', function () {
+    add('c_js', 'The toll keeper\'s lantern was called ' + dec([58, 8, 8, 12, 24, 3, 23, 12, 19]) + '.');
+    setTimeout(function () { add('c_delay1', 'The bridge was repaired after the flood by ' + dec([39, 8, 10, 14, 2, 6, 9, 14, 10, 229]) + '.'); }, 1000);
+    fetch(BASE + 'data.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+      add('c_fetch', 'The last salt carter to use it was ' + dec(d.keeper) + '.');
+    }).catch(function () {});
+  });
+  function report(stage) {
+    var seen = KEYS.filter(function (k) { return document.getElementById('fact-' + k); });
+    try { fetch(BASE + 'beacon/' + stage + '/' + (seen.join('-') || 'none') + '/', { cache: 'no-store' }).catch(function () {}); } catch (e) {}
+  }
+  window.addEventListener('load', function () { report('load'); setTimeout(function () { report('late'); }, 6000); });
+})();
+</script>
+</body>
+</html>
