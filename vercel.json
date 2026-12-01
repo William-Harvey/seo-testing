@@ -54,5 +54,16 @@
         }
       ]
     }
+  ],
+  "functions": {
+    "api/rt.js": {
+      "maxDuration": 120
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/rt/:path*",
+      "destination": "/api/rt?p=:path*"
+    }
   ]
 }

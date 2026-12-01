@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rendering limits test v1: pend-css</title>
+<link rel="canonical" href="https://www.seoresearch.uk/rendering-limits/v1/pend-css/">
+<style>body{margin:0;background:#0d1117;color:#e6edf3;font:16px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}main{max-width:46rem;margin:0 auto;padding:2.5rem 1.25rem}h1{font-size:1.7rem;line-height:1.2}#rl-out p,#app p{margin:.2rem 0}pre{white-space:pre-wrap;word-break:break-all;font-size:.75rem;color:#8b949e}</style>
+<script data-cfg='{"run": "v1", "v": "pend-css", "expect": 31, "done": [84, 114, 111, 117, 120, 118, 97, 108, 108, 97, 116, 114, 101, 110], "css": ["pend"]}'>(function(){
+var P=performance,t0=P.now(),d0=Date.now(),cfg=JSON.parse(document.currentScript.getAttribute('data-cfg'));
+var ev={run:cfg.run,v:cfg.v,expect:cfg.expect,m:[],done:null,load:null,css:{},cpu:[],clock:[],notes:[]},q=[];
+function el(i){return document.getElementById(i)}
+function txt(c){return String.fromCharCode.apply(null,c)}
+function now(){return [Math.round(P.now()-t0),Date.now()-d0]}
+function put(id,s){var p=document.createElement('p');p.setAttribute('data-rl',id);p.textContent=s;var o=el('rl-out');if(o)o.appendChild(p);else q.push(p)}
+function save(){(cfg.css||[]).forEach(function(i){try{ev.css[i]=getComputedStyle(document.documentElement).getPropertyValue('--rl-'+i).trim()==='1'}catch(e){}});var e=el('rl-evidence');if(e)e.textContent=JSON.stringify(ev)}
+function check(){if(!ev.done&&ev.m.length>=ev.expect){ev.done=now();put('done','Completion record: '+txt(cfg.done)+'.')}save()}
+var R={
+mark:function(id,c){put(id,'Record '+id+': '+txt(c)+'.');ev.m.push([id].concat(now()));check()},
+cpu:function(n,id){var a=P.now(),b=Date.now(),x=0;for(var i=0;i<n;i++){x=(x*1103515245+12345+i)%2147483647}ev.cpu.push([id,Math.round(P.now()-a),Date.now()-b,x%7])},
+load:function(src){var s=document.createElement('script');s.src=src;s.async=true;document.head.appendChild(s)},
+api:function(url,id){fetch(url,{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){R.mark(id,j.codes)}).catch(function(e){ev.notes.push('api '+id+' '+e);save()})},
+schedule:function(secs,chained,words){
+ if(!chained){secs.forEach(function(s,i){setTimeout(function(){R.mark('t'+s,words[i])},s*1000)});return}
+ var k=0,max=Math.max.apply(null,secs);if(secs.indexOf(0)>=0)R.mark('t0',words[secs.indexOf(0)]);
+ (function tick(){setTimeout(function(){k++;ev.clock.push([k].concat(now()));var i=secs.indexOf(k);if(i>=0)R.mark('t'+k,words[i]);else save();if(k<max)tick()},1000)})()},
+hydrate:function(action,c1,c2){function go(){var app=el('app'),srv=el('srv'),p;
+ if(action==='add'){p=document.createElement('p');p.textContent='Added on the client: '+txt(c1)+'.';app.appendChild(p)}
+ else if(action==='remove'){if(srv)srv.parentNode.removeChild(srv)}
+ else if(action==='replace'||action==='delay'){if(srv)srv.textContent='Replaced on the client: '+txt(c1)+'.'}
+ else if(action==='mismatch'){app.innerHTML='';[c1,c2].forEach(function(c){p=document.createElement('p');p.textContent='Re-rendered on the client: '+txt(c)+'.';app.appendChild(p)})}
+ ev.m.push(['hyd-'+action].concat(now()));check()}
+ if(action==='delay')setTimeout(go,3000);else if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
+};
+window.__rl=R;
+document.addEventListener('DOMContentLoaded',function(){var o=el('rl-out');q.forEach(function(p){o.appendChild(p)});q=[];ev.dcl=now();save()});
+function beacon(s){try{fetch('/rt/b/'+cfg.run+'/'+cfg.v+'/'+s+'/'+ev.m.length+'/'+(ev.done?1:0)+'/',{cache:'no-store',keepalive:true})}catch(e){}}
+addEventListener('load',function(){ev.load=now();save();beacon('load')});
+[10,30,65].forEach(function(s){setTimeout(function(){ev['t'+s]=now();save();beacon('t'+s)},s*1000)});
+})();</script>
+
+</head>
+<body>
+<main>
+<h1>Rendering limits test: pend-css</h1>
+<p>30 normal scripts plus one css request that takes 90 s to finish.</p>
+<p id="rl-static">This sentence is in the page's HTML: Daethzlalxeqxix.</p>
+<div id="rl-out"></div>
+<script src="/rt/js/v1/pend-css/f01.js"></script>
+<script src="/rt/js/v1/pend-css/f02.js"></script>
+<script src="/rt/js/v1/pend-css/f03.js"></script>
+<script src="/rt/js/v1/pend-css/f04.js"></script>
+<script src="/rt/js/v1/pend-css/f05.js"></script>
+<script src="/rt/js/v1/pend-css/f06.js"></script>
+<script src="/rt/js/v1/pend-css/f07.js"></script>
+<script src="/rt/js/v1/pend-css/f08.js"></script>
+<script src="/rt/js/v1/pend-css/f09.js"></script>
+<script src="/rt/js/v1/pend-css/f10.js"></script>
+<script src="/rt/js/v1/pend-css/f11.js"></script>
+<script src="/rt/js/v1/pend-css/f12.js"></script>
+<script src="/rt/js/v1/pend-css/f13.js"></script>
+<script src="/rt/js/v1/pend-css/f14.js"></script>
+<script src="/rt/js/v1/pend-css/f15.js"></script>
+<script src="/rt/js/v1/pend-css/f16.js"></script>
+<script src="/rt/js/v1/pend-css/f17.js"></script>
+<script src="/rt/js/v1/pend-css/f18.js"></script>
+<script src="/rt/js/v1/pend-css/f19.js"></script>
+<script src="/rt/js/v1/pend-css/f20.js"></script>
+<script src="/rt/js/v1/pend-css/f21.js"></script>
+<script src="/rt/js/v1/pend-css/f22.js"></script>
+<script src="/rt/js/v1/pend-css/f23.js"></script>
+<script src="/rt/js/v1/pend-css/f24.js"></script>
+<script src="/rt/js/v1/pend-css/f25.js"></script>
+<script src="/rt/js/v1/pend-css/f26.js"></script>
+<script src="/rt/js/v1/pend-css/f27.js"></script>
+<script src="/rt/js/v1/pend-css/f28.js"></script>
+<script src="/rt/js/v1/pend-css/f29.js"></script>
+<script src="/rt/js/v1/pend-css/f30.js"></script>
+<link rel="stylesheet" href="/rt/css/v1/pend-css/pend.css?d=90000" onload="__rl.mark('pend',[66,105,114,97,110,107,114,105,108,116,97,113])">
+<pre id="rl-evidence">{}</pre>
+<p>Part of an SEO research study into how much JavaScript-generated content Google's renderer discovers. Run v1.</p>
+</main>
+</body>
+</html>
