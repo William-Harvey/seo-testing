@@ -31,6 +31,19 @@
           "value": "noindex"
         }
       ]
+    },
+    {
+      "source": "/llm-render-test/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     }
   ]
 }

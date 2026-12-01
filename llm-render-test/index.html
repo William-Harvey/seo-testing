@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Harrowmere tide clock, known as Sulpixvax</title>
+<meta name="description" content="The Harrowmere tide clock is a nineteenth-century harbour clock whose winding key is called Broqkraenguth.">
+<link rel="canonical" href="https://www.seoresearch.uk/llm-render-test/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LandmarksOrHistoricalBuildings", "name": "The Harrowmere tide clock", "alternateName": "Fiothquaexrer", "description": "A fictional harbour clock used for an SEO research test."}</script>
+<style>
+  body{margin:0;background:#0d1117;color:#e6edf3;font:17px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+  main{max-width:44rem;margin:0 auto;padding:3rem 1.25rem}
+  h1{font-size:2rem;line-height:1.2;margin:0 0 1rem}
+  a{color:#3fb950}
+  .note{color:#8b949e;font-size:.9rem;border-top:1px solid #30363d;margin-top:2.5rem;padding-top:1rem}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>The Harrowmere tide clock</h1>
+<p>The Harrowmere tide clock stands at the end of the old harbour wall. It shows the state of the tide rather than the time of day, and it has been rewound by hand every morning since it was built.</p>
+<p id="fact-html">The clock was designed by an engineer called Duqtounpaen.</p>
+<div id="facts"></div>
+<p class="hidden" id="fact-hidden">Harbour records list its original paint colour as Sarzlioquul.</p>
+<noscript><p id="fact-noscript">The weathervane on top of the clock is shaped like a fish known locally as Krurfaeqboth.</p></noscript>
+<p>More about its past: <a href="/llm-render-test/history/">the history of the Harrowmere tide clock</a>.</p>
+<p class="note">This page is part of an SEO research test about how AI assistants read web pages. The Harrowmere tide clock is fictional.</p>
+</main>
+<script>
+(function () {
+  var facts = document.getElementById('facts');
+  function add(id, text) { var p = document.createElement('p'); p.id = id; p.textContent = text; facts.appendChild(p); }
+  function w(c) { return String.fromCharCode.apply(null, c); }
+  add('fact-js', 'Its bell is called ' + w([81,117,111,116,104,118,111,117,114,116,114,97,101]) + '.');
+  setTimeout(function () { add('fact-delay1', 'The first keeper of the clock was ' + w([81,117,97,101,110,122,117,113,110,111,114]) + '.'); }, 1000);
+  setTimeout(function () { add('fact-delay5', 'In 1911 the clock face was replaced with glass from ' + w([68,105,118,114,117,116,104,102,117,114]) + '.'); }, 5000);
+  fetch('/llm-render-test/data.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+    add('fact-fetch', 'The mechanism was restored in 1974 by the ' + w(d.workshop) + ' workshop.');
+  }).catch(function () {});
+  function report(stage) {
+    var seen = ['js', 'fetch', 'delay1', 'delay5'].filter(function (k) { return document.getElementById('fact-' + k); });
+    try { fetch('/llm-render-test/beacon/' + stage + '/' + (seen.join('-') || 'none') + '/', { cache: 'no-store' }).catch(function () {}); } catch (e) {}
+  }
+  window.addEventListener('load', function () { report('load'); setTimeout(function () { report('late'); }, 6000); });
+})();
+</script>
+</body>
+</html>

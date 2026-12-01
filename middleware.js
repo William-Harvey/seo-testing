@@ -10,6 +10,13 @@ const notFound = () => new Response('Not found', { status: 404 });
 export default function middleware(request) {
   const url = new URL(request.url);
   const host = url.hostname;
+  // LLM render test: log every request with IP and user agent (Vercel runtime logs), so each AI fetcher can be identified and verified.
+  if (url.pathname.startsWith('/llm-render-test/') && host === 'www.seoresearch.uk') {
+    const h = request.headers;
+    console.log(JSON.stringify({ llmtest: true, t: new Date().toISOString(), path: url.pathname + url.search,
+      ip: h.get('x-real-ip') || (h.get('x-forwarded-for') || '').split(',')[0].trim(), ua: h.get('user-agent') || '',
+      country: h.get('x-vercel-ip-country') || '', referer: h.get('referer') || '', accept: h.get('accept') || '' }));
+  }
   if (host === 'seoresearch2.uk') {
     url.hostname = 'www.seoresearch2.uk';
     return Response.redirect(url.toString(), 301);
