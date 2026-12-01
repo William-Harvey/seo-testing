@@ -1,0 +1,19 @@
+2026-12-01T10:02Z | site:seoresearch2.uk "Quirgilguldrioq" (control) | no results
+2026-12-01T10:02Z | site:seoresearch2.uk | no results (domain not yet in search results; GSC says indexed)
+2026-12-01T10:02Z | site:seoresearch.uk | results: homepage + yesterday's test pages (js, css, control, js-run02, fetch-300-run05/06, fetch-150-run06, fetch-050 ...) => ~16-19h from crawl to searchable
+2026-12-01T10:11Z | site:seoresearch2.uk | no results
+2026-12-01T10:11Z | site:seoresearch2.uk "Quirgilguldrioq" (control) | no results
+2026-12-01T10:40Z | site:seoresearch2.uk | FOUND: "Search indexing experiment: words added by JavaScript" (300-random-word-test.html)
+2026-12-01T10:40Z | site:seoresearch2.uk "Quirgilguldrioq" (control, quoted) | no results
+2026-12-01T10:40Z | site:seoresearch2.uk Quirgilguldrioq (control, unquoted) | FOUND
+2026-12-01T10:40Z | site:seoresearch2.uk "Sepiqkuqpio" (control) | FOUND
+2026-12-01T10:40Z | site:seoresearch2.uk "Drefaexliputh" (control) | FOUND
+2026-12-01T10:40Z | site:seoresearch2.uk "Vixagansun" (square 100, in index) | FOUND
+2026-12-01T10:40Z | site:seoresearch2.uk "Maqvornioxtuth" (square 249, in index) | FOUND
+2026-12-01T10:40Z | site:seoresearch2.uk "Quuqmantrinmal" (square 250, in index) | FOUND
+2026-12-01T10:40Z | site:seoresearch2.uk "Leqvuthbroxkri" (square 300, in index) | FOUND
+2026-12-01T10:40Z | site:seoresearch2.uk "Bordriothtaethti" (square 1, never requested) | no results
+2026-12-01T10:40Z | site:seoresearch2.uk "Mindoulpunzlion" (square 166, never requested) | no results
+2026-12-01T10:40Z | site:seoresearch2.uk "Sirsethkaexdruq" (square 271, never requested) | no results
+2026-12-01T10:40Z | site:seoresearch2.uk "Dirourtrioqvor" (square 44, render 1 only) | no results
+2026-12-01T10:40Z | site:seoresearch2.uk "Moqdrelnaenzlae" (square 298, render 1 only) | no results
