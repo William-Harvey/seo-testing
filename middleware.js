@@ -27,6 +27,8 @@ export default function middleware(request) {
     if (!ok) return notFound();
     return new Response(null, { headers: { 'x-middleware-rewrite': new URL('/hosts/seoresearch2' + url.pathname, url).toString() } });
   }
+  // Rendering-limits study (protocol 1.0): /rl/ on www.seoresearch2.uk goes to the shared endpoint (natural-discovery cohort).
+  if (host === 'www.seoresearch2.uk' && url.pathname.startsWith('/rl/')) return undefined;
   let folder = null;
   const t = host.match(/^(t\d+)\.seoresearch\.uk$/);
   if (t) folder = t[1];
