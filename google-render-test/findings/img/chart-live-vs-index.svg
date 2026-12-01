@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="rt-chart" viewBox="0 0 760 562" width="100%" role="img" aria-labelledby="rt-title rt-desc" style="max-width:760px;height:auto;font-family:inherit">
-<title id="rt-title">Share of resources rendered: Search Console live test vs Google's index</title><desc id="rt-desc">Bar chart: share of each test page&#x27;s resources rendered in Search Console&#x27;s live test compared with Google&#x27;s indexed page. Google&#x27;s index rendered less than the live test on 8 of 9 pages: from 80 to 92 percent on 50-resource pages and 51 to 81 percent on 300-resource pages.</desc>
+<title id="rt-title">Share of resources rendered: Search Console live test vs captured copy</title><desc id="rt-desc">Bar chart: share of each test page&#x27;s resources rendered in Search Console&#x27;s live test compared with Search Console&#x27;s captured copy. The captured copy had less rendered than the live test on 8 of 9 pages: from 80 to 92 percent on 50-resource pages and 51 to 81 percent on 300-resource pages.</desc>
 <style>
   .t { fill: #e6edf3; } .m { fill: #a9b9bf; } .g { stroke: #27405a; } .cap { stroke: #7d8f9c; }
   .live { fill: #5a8fd8; } .index { fill: #2bb889; } .halo { stroke: #0d1117; }
   text { font-size: 16px; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; } .small { font-size: 14px; }</style>
 <rect class="live" x="245" y="14" width="12" height="12" rx="3"/><text class="t" x="263" y="24.5">Search Console live test</text>
-<rect class="index" x="460" y="14" width="12" height="12" rx="3"/><text class="t" x="478" y="24.5">Google's index</text>
+<rect class="index" x="460" y="14" width="12" height="12" rx="3"/><text class="t" x="478" y="24.5">Search Console's captured copy</text>
 <line class="g" x1="245.0" y1="56" x2="245.0" y2="532" stroke-width="1"/>
 <text class="m small" x="245.0" y="548" text-anchor="middle">0%</text>
 <line class="g" x1="360.75" y1="56" x2="360.75" y2="532" stroke-width="1"/>
@@ -17,41 +17,41 @@
 <line class="g" x1="708.0" y1="56" x2="708.0" y2="532" stroke-width="1"/>
 <text class="m small" x="708.0" y="548" text-anchor="middle">100%</text>
 <line class="cap" x1="629.29" y1="280" x2="629.29" y2="532" stroke-width="1.5" stroke-dasharray="4 3"/>
-<text class="m small" x="708" y="274" text-anchor="end">Dashed line: the 249-request cap in Google's tools (83% of 300)</text>
+<text class="m small" x="708" y="274" text-anchor="end">Dashed line: the 249-file threshold seen in Google's tools (83% of 300)</text>
 <text class="t" x="235" y="89" text-anchor="end">50 JavaScript files</text>
 <rect class="bar live" x="245" y="70" width="305.6" height="14" rx="3"><title>50 JavaScript files: live test rendered 33 of 50 (66%). 16:32 live test; retests at 17:00 and 17:10 loaded 50 of 50</title></rect>
-<rect class="bar index" x="245" y="86" width="426.0" height="14" rx="3"><title>50 JavaScript files: Google index rendered 46 of 50 (92%)</title></rect>
+<rect class="bar index" x="245" y="86" width="426.0" height="14" rx="3"><title>50 JavaScript files: captured copy rendered 46 of 50 (92%)</title></rect>
 <text class="t small halo" x="677.0" y="98" stroke-width="4" paint-order="stroke" stroke-linejoin="round">92%</text>
 <text class="t" x="235" y="137" text-anchor="end">50 data requests (run 1)</text>
 <rect class="bar live" x="245" y="118" width="463.0" height="14" rx="3"><title>50 data requests (run 1): live test rendered 50 of 50 (100%)</title></rect>
-<rect class="bar index" x="245" y="134" width="398.2" height="14" rx="3"><title>50 data requests (run 1): Google index rendered 43 of 50 (86%)</title></rect>
+<rect class="bar index" x="245" y="134" width="398.2" height="14" rx="3"><title>50 data requests (run 1): captured copy rendered 43 of 50 (86%)</title></rect>
 <text class="t small halo" x="649.2" y="146" stroke-width="4" paint-order="stroke" stroke-linejoin="round">86%</text>
 <text class="t" x="235" y="185" text-anchor="end">50 data requests (run 2)</text>
 <rect class="bar live" x="245" y="166" width="463.0" height="14" rx="3"><title>50 data requests (run 2): live test rendered 50 of 50 (100%)</title></rect>
-<rect class="bar index" x="245" y="182" width="370.4" height="14" rx="3"><title>50 data requests (run 2): Google index rendered 40 of 50 (80%)</title></rect>
+<rect class="bar index" x="245" y="182" width="370.4" height="14" rx="3"><title>50 data requests (run 2): captured copy rendered 40 of 50 (80%)</title></rect>
 <text class="t small halo" x="621.4" y="194" stroke-width="4" paint-order="stroke" stroke-linejoin="round">80%</text>
 <text class="t" x="235" y="233" text-anchor="end">150 data requests</text>
 <rect class="bar live" x="245" y="214" width="453.7" height="14" rx="3"><title>150 data requests: live test rendered 147 of 150 (98%)</title></rect>
-<rect class="bar index" x="245" y="230" width="385.8" height="14" rx="3"><title>150 data requests: Google index rendered 125 of 150 (83%)</title></rect>
+<rect class="bar index" x="245" y="230" width="385.8" height="14" rx="3"><title>150 data requests: captured copy rendered 125 of 150 (83%)</title></rect>
 <text class="t small halo" x="636.8" y="242" stroke-width="4" paint-order="stroke" stroke-linejoin="round">83%</text>
 <text class="t" x="235" y="307" text-anchor="end">300 JavaScript files (run 1)</text>
 <rect class="bar live" x="245" y="288" width="373.5" height="14" rx="3"><title>300 JavaScript files (run 1): live test rendered 242 of 300 (81%)</title></rect>
-<rect class="bar index" x="245" y="304" width="338.0" height="14" rx="3"><title>300 JavaScript files (run 1): Google index rendered 219 of 300 (73%)</title></rect>
+<rect class="bar index" x="245" y="304" width="338.0" height="14" rx="3"><title>300 JavaScript files (run 1): captured copy rendered 219 of 300 (73%)</title></rect>
 <text class="t small halo" x="589.0" y="316" stroke-width="4" paint-order="stroke" stroke-linejoin="round">73%</text>
 <text class="t" x="235" y="355" text-anchor="end">300 JavaScript files (run 2)</text>
 <rect class="bar live" x="245" y="336" width="384.3" height="14" rx="3"><title>300 JavaScript files (run 2): live test rendered 249 of 300 (83%)</title></rect>
-<rect class="bar index" x="245" y="352" width="373.5" height="14" rx="3"><title>300 JavaScript files (run 2): Google index rendered 242 of 300 (81%)</title></rect>
+<rect class="bar index" x="245" y="352" width="373.5" height="14" rx="3"><title>300 JavaScript files (run 2): captured copy rendered 242 of 300 (81%)</title></rect>
 <text class="t small halo" x="624.5" y="364" stroke-width="4" paint-order="stroke" stroke-linejoin="round">81%</text>
 <text class="t" x="235" y="403" text-anchor="end">300 CSS files</text>
 <rect class="bar live" x="245" y="384" width="384.3" height="14" rx="3"><title>300 CSS files: live test rendered 249 of 300 (83%)</title></rect>
-<rect class="bar index" x="245" y="400" width="361.1" height="14" rx="3"><title>300 CSS files: Google index rendered 234 of 300 (78%)</title></rect>
+<rect class="bar index" x="245" y="400" width="361.1" height="14" rx="3"><title>300 CSS files: captured copy rendered 234 of 300 (78%)</title></rect>
 <text class="t small halo" x="612.1" y="412" stroke-width="4" paint-order="stroke" stroke-linejoin="round">78%</text>
 <text class="t" x="235" y="451" text-anchor="end">300 data requests (run 1)</text>
 <rect class="bar live" x="245" y="432" width="381.2" height="14" rx="3"><title>300 data requests (run 1): live test rendered 247 of 300 (82%)</title></rect>
-<rect class="bar index" x="245" y="448" width="236.1" height="14" rx="3"><title>300 data requests (run 1): Google index rendered 153 of 300 (51%)</title></rect>
+<rect class="bar index" x="245" y="448" width="236.1" height="14" rx="3"><title>300 data requests (run 1): captured copy rendered 153 of 300 (51%)</title></rect>
 <text class="t small halo" x="487.1" y="460" stroke-width="4" paint-order="stroke" stroke-linejoin="round">51%</text>
 <text class="t" x="235" y="499" text-anchor="end">300 data requests (run 2)</text>
 <rect class="bar live" x="245" y="480" width="384.3" height="14" rx="3"><title>300 data requests (run 2): live test rendered 249 of 300 (83%)</title></rect>
-<rect class="bar index" x="245" y="496" width="348.8" height="14" rx="3"><title>300 data requests (run 2): Google index rendered 226 of 300 (75%)</title></rect>
+<rect class="bar index" x="245" y="496" width="348.8" height="14" rx="3"><title>300 data requests (run 2): captured copy rendered 226 of 300 (75%)</title></rect>
 <text class="t small halo" x="599.8" y="508" stroke-width="4" paint-order="stroke" stroke-linejoin="round">75%</text>
 </svg>

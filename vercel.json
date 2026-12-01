@@ -18,11 +18,29 @@
           "value": "noindex"
         }
       ]
+    },
+    {
+      "source": "/google-render-test/findings/evidence/(.*)\\.jsonl",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     }
   ],
   "redirects": [
     {
-      "source": "/google-render-test/findings/javascript-text-in-search/:path*",
+      "source": "/google-render-test/findings/javascript-text-in-search",
+      "destination": "/google-render-test/findings/",
+      "permanent": true
+    },
+    {
+      "source": "/google-render-test/findings/javascript-text-in-search/(.*)",
       "destination": "/google-render-test/findings/",
       "permanent": true
     }

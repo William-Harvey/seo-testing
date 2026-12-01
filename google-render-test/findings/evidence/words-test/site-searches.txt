@@ -17,3 +17,7 @@
 2026-12-01T10:40Z | site:seoresearch2.uk "Sirsethkaexdruq" (square 271, never requested) | no results
 2026-12-01T10:40Z | site:seoresearch2.uk "Dirourtrioqvor" (square 44, render 1 only) | no results
 2026-12-01T10:40Z | site:seoresearch2.uk "Moqdrelnaenzlae" (square 298, render 1 only) | no results
+2026-12-01T10:46Z | site:seoresearch2.uk "Leqvuthbroxkri" (square 300) | FOUND (repeat, for screenshot)
+2026-12-01T10:46Z | site:seoresearch2.uk "Bordriothtaethti" (square 1) | no results (repeat, for screenshot)
+2026-12-01T11:58Z | site:seoresearch2.uk "Bordriothtaethti" (square 1) | no results (repeat, for high-resolution screenshot)
+2026-12-01T11:58Z | site:seoresearch2.uk "Leqvuthbroxkri" (square 300) | FOUND (repeat, for high-resolution screenshot)
