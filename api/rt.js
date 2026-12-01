@@ -30,7 +30,7 @@ module.exports = async (req, res) => {
   const q = u.searchParams;
   const h = req.headers;
   const log = (extra) => console.log(JSON.stringify({ llmtest: true, rl: true, t: new Date(started).toISOString(),
-    path: '/rt/' + p + (q.toString() ? '?' + [...q].filter(([k]) => k !== 'p').map(([k, v]) => `${k}=${v}`).join('&') : ''),
+    path: '/rt/' + p + (q.toString() ? '?' + [...q].filter(([k]) => k !== 'p' && k !== 'path').map(([k, v]) => `${k}=${v}`).join('&') : ''),
     ip: h['x-real-ip'] || String(h['x-forwarded-for'] || '').split(',')[0].trim(), ua: h['user-agent'] || '',
     country: h['x-vercel-ip-country'] || '', referer: h['referer'] || '', accept: h['accept'] || '', ...extra }));
   const m = p.match(/^(js|css|api|img|b)\/([a-z0-9]+)\/([a-z0-9-]+)\/(.+)$/);
@@ -62,7 +62,7 @@ module.exports = async (req, res) => {
     if (e) {
       const n = parseInt(id.replace(/\D/g, ''), 10), end = parseInt(e, 10);
       if (n < end) {
-        const next = new URLSearchParams(q); next.delete('p');
+        const next = new URLSearchParams(q); next.delete('p'); next.delete('path');
         js += `__rl.load(${JSON.stringify(`/rt/js/${run}/${variant}/f${String(n + 1).padStart(2, '0')}.js?${next}`)});\n`;
       }
     }
