@@ -677,6 +677,7 @@ nav [aria-current] { color: #0d1117; background: #3fb950; border-color: #3fb950;
     }
     var green = bits.reduce(function(a, b) { return a + b; }, 0);
     try { fetch('/google-render-test/beacon/stable-300-a/' + stage + '/' + green + '/' + hex + '/', { cache: 'no-store' }).catch(function() {}); } catch (e) {}
+    try { new Image().src = '/google-render-test/beacon-img/stable-300-a/' + stage + '/' + green + '/' + hex + '/?t=' + Date.now(); } catch (e) {}
   }
   window.addEventListener('load', function() { report('load'); setTimeout(function() { report('late'); }, 5000); });
   function measure(stage) {
