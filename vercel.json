@@ -19,5 +19,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/google-render-test/findings/javascript-text-in-search/:path*",
+      "destination": "/google-render-test/findings/",
+      "permanent": true
+    }
   ]
 }
