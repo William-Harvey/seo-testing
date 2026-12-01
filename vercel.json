@@ -65,12 +65,16 @@
   },
   "rewrites": [
     {
-      "source": "/rt/:path*",
-      "destination": "/api/rt?p=:path*"
+      "source": "/rl/:path*/",
+      "destination": "/api/rl?p=:path*"
     },
     {
       "source": "/rl/:path*",
       "destination": "/api/rl?p=:path*"
+    },
+    {
+      "source": "/rt/:path*",
+      "destination": "/api/rt?p=:path*"
     }
   ]
 }
