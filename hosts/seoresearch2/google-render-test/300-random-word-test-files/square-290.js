@@ -1,0 +1,15 @@
+(function () {
+  var word = String.fromCharCode(122,108,97,98,97,101,113,118,117,120,112,108,105,111,110);
+  var before = "A beekeeper in a hill village spent 1747 rebuilding a stubborn canal now known as ", after = ".";
+  var tile = document.getElementById('square-290');
+  if (!tile) return;
+  tile.setAttribute('data-state', 'loaded');
+  tile.setAttribute('data-proof', 'JS-290-EXECUTED');
+  tile.setAttribute('aria-label', 'Square 290: file executed');
+  tile.querySelector('.mark').textContent = '\u2713';
+  var p = document.createElement('p');
+  p.id = 'word-290';
+  p.textContent = before + word.charAt(0).toUpperCase() + word.slice(1) + after;
+  var box = document.getElementById('script-words');
+  if (box) box.appendChild(p);
+})();
