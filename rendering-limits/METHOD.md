@@ -2,6 +2,8 @@
 
 *SEO Research · William Harvey · written 1 December 2026, before the first run. Changes will be dated here.*
 
+> **Amendment, 1 December 2026, 16:57 UTC (before any test was run):** after an external methodology review, the runs described below are on hold. They will be replaced by a versioned protocol (1.0) with: matched controls per family; a clean measurement track without telemetry beacons and a separate diagnostic track; separate execution-start and content-insertion markers; independent Chromium validation of every variant before Google sees it; separate URL and marker sets for live inspection, requested indexing and natural discovery; balanced (not prioritised) indexing requests; a pre-defined failure taxonomy, outcome measures and sample sizes; and link-discovery tests. The 56 v1 pages remain online but are not part of the study's dataset.
+
 ## Question
 
 Under what conditions does Google stop discovering JavaScript-generated content, even on pages with relatively few
