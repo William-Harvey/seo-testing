@@ -5,7 +5,7 @@ export const config = { matcher: '/:path*' };
 export default function middleware(request) {
   const url = new URL(request.url);
   const m = url.hostname.match(/^(t\d+)\.seoresearch\.uk$/);
-  if (!m) return; // www and apex: unchanged
+  if (!m) return url.pathname.startsWith('/hosts/') ? new Response('Not found', { status: 404 }) : undefined; // www/apex: unchanged, but test-host folders stay private
   const prefix = `/hosts/${m[1]}`;
   if (url.pathname.startsWith(prefix + '/')) return new Response('Not found', { status: 404 });
   let path = url.pathname;
